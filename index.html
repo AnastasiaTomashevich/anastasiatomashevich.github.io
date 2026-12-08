@@ -580,6 +580,24 @@
             });
         });
 
+        /* ===== Автоматическое закрытие меню при выборе пункта ===== */
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                // Пропускаем клики по заголовкам выпадающих списков (Клиентам, Услуги)
+                const isDropdownToggle = this.parentElement.classList.contains('dropdown') && 
+                                         (this.getAttribute('href') === '#client' || this.getAttribute('href') === '#services');
+                
+                if (!isDropdownToggle) {
+                    // Если это обычная ссылка (О нас, Персонал, Контакты, Прайс), закрываем меню
+                    navEl.classList.remove('nav-open');
+                    burger.setAttribute('aria-expanded', 'false');
+                    
+                    // На всякий случай закрываем все выпадающие списки
+                    document.querySelectorAll('.dropdown').forEach(item => item.classList.remove('open'));
+                }
+            });
+        });
+
         /* ===== Плавный скролл наверх ===== */
         document.querySelector('.back-to-top').addEventListener('click', (e) => {
             e.preventDefault();
