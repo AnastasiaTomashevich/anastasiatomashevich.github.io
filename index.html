@@ -3,26 +3,23 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
-
     <meta name="description" content="Ветеринарная клиника 'Мокрый Нос' в Гродно. УЗИ, анализы, вакцинация, терапия. Опытные врачи, современное оборудование. Работаем ежедневно.">
     <meta name="keywords" content="ветеринар Гродно, клиника для животных, лечение собак, лечение кошек, УЗИ животным, анализы животным">
-
-    <!-- Canonical -->
+    
+    <!-- Canonical & Open Graph -->
     <link rel="canonical" href="https://vetdapamoga.by/">
-
-    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Мокрый Нос — Ветеринарная клиника г. Гродно">
-    <meta property="og:description" content="УЗИ, анализы, вакцинация, терапия. Опытные врачи, современное оборудование. Работаем ежедневно.">
+    <meta property="og:description" content="УЗИ, анализы, вакцинация, терапия. Опытные врачи, современное оборудование.">
     <meta property="og:image" content="https://vetdapamoga.by/logo.gif">
     <meta property="og:url" content="https://vetdapamoga.by/">
     <meta property="og:locale" content="ru_RU">
-    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Favicon -->
     <link rel="icon" href="https://vetdapamoga.by/favicon.png" type="image/x-icon">
     <link rel="shortcut icon" href="https://vetdapamoga.by/favicon.png" type="image/x-icon">
 
+    <!-- Стили -->
     <link rel="stylesheet" href="styles.css">
     <title>Мокрый Нос - Ветеринарная клиника г.Гродно</title>
 
@@ -48,272 +45,44 @@
       "sameAs": ["https://www.instagram.com/mokryj.nos/"]
     }
     </script>
-
-    <style>
-        /* ===== Сброс (только для новых элементов) ===== */
-        .employee-card *,
-        .contacts-grid *,
-        .modal * { box-sizing: border-box; }
-
-        /* ===== Бургер-меню ===== */
-        .burger {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 28px;
-            cursor: pointer;
-            padding: 10px 15px;
-            color: #2c3e50;
-            line-height: 1;
-        }
-
-        /* ===== Выпадающее меню: hover + клавиатура + тач ===== */
-        .dropdown:hover .dropdown-content,
-        .dropdown:focus-within .dropdown-content,
-        .dropdown.open .dropdown-content {
-            display: block;
-        }
-
-        /* ===== Карточки сотрудников ===== */
-        .employees-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .employee-card {
-            display: flex;
-            gap: 30px;
-            margin-bottom: 40px;
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-        }
-        .employee-card:hover {
-            transform: translateY(-5px);
-        }
-        .employee-photo {
-            width: 200px;
-            height: 300px;
-            object-fit: cover;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            flex-shrink: 0;
-        }
-        .employee-photo:hover {
-            transform: scale(1.03);
-        }
-        .employee-info { flex: 1; }
-        .employee-info h3 {
-            color: #2c3e50;
-            margin-bottom: 15px;
-            font-size: 1.3em;
-        }
-        .employee-info p {
-            color: #666;
-            margin-bottom: 10px;
-        }
-
-        /* ===== Контакты ===== */
-        .contacts-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-        .contact-item {
-            background: #fff;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-        }
-        .contact-item h3 {
-            color: #2c3e50;
-            margin-bottom: 10px;
-            font-size: 1.1em;
-        }
-        .contact-item p { color: #555; }
-        .contact-item a {
-            color: #17a2b8;
-            text-decoration: none;
-        }
-        .contact-item a:hover { text-decoration: underline; }
-
-        /* ===== Модальные окна ===== */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.9);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-        .modal.active {
-            display: flex;
-            animation: fadeIn 0.3s;
-        }
-        .modal-content {
-            position: relative;
-            max-width: 90%;
-            max-height: 90vh;
-        }
-        .modal-img {
-            max-width: 100%;
-            max-height: 80vh;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            display: block;
-            margin: 0 auto;
-            border-radius: 5px;
-        }
-        .sheet-content {
-            width: 90vw;
-            height: 85vh;
-            max-width: 1200px;
-            max-height: 800px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-        #sheetIframe {
-            width: 100%;
-            height: 100%;
-            border: 2px solid #fff;
-            border-radius: 8px;
-            background: #fff;
-            display: block;
-        }
-        #sheetLoading {
-            position: absolute;
-            color: #333;
-            background: #fff;
-            font-size: 18px;
-            padding: 15px 30px;
-            border-radius: 8px;
-            z-index: 2;
-        }
-        .close {
-            position: fixed;
-            top: 15px;
-            right: 25px;
-            color: red;
-            font-size: 60px;
-            font-weight: bold;
-            line-height: 1;
-            cursor: pointer;
-            z-index: 1001;
-            transition: transform 0.2s;
-            user-select: none;
-        }
-        .close:hover { transform: rotate(90deg); }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to   { opacity: 1; }
-        }
-
-        /* ===== Кнопка «наверх» ===== */
-        .back-to-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            background: #17a2b8;
-            color: #fff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            text-decoration: none;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            z-index: 999;
-            transition: background 0.3s, transform 0.3s;
-        }
-        .back-to-top:hover {
-            background: #138496;
-            transform: translateY(-3px);
-        }
-
-        /* ===== Мобильная адаптация ===== */
-        @media (max-width: 768px) {
-            .burger { display: block; }
-            .nav-menu {
-                display: none;
-                flex-direction: column;
-                width: 100%;
-            }
-            nav.nav-open .nav-menu { display: flex; }
-
-            .dropdown:hover .dropdown-content,
-            .dropdown:focus-within .dropdown-content { display: none; }
-            .dropdown.open .dropdown-content { display: block; }
-
-            .dropdown-content {
-                position: static;
-                box-shadow: none;
-            }
-
-            .employee-card { flex-direction: column; }
-            .employee-photo {
-                width: 100%;
-                height: auto;
-                max-height: 400px;
-            }
-
-            .close { font-size: 50px; top: 10px; right: 20px; }
-            .back-to-top { width: 44px; height: 44px; bottom: 20px; right: 20px; }
-        }
-
-        @media (max-height: 600px) {
-            .modal-img { max-height: 70vh; }
-        }
-    </style>
 </head>
 <body>
-    <header>
-        <article>
-            <h1>Мокрый Нос</h1>
-            <p>ветеринарная клиника</p>
-            <p>г.Гродно</p>
-        </article>
 
-        <img src="dog.png" width="70" height="70" alt="">
+    <!-- ШАПКА -->
+    <header>
+        <div class="header-brand">
+            <img src="dog.png" width="70" height="70" alt="Собака">
+            <div>
+                <h1>Мокрый Нос</h1>
+                <p>ветеринарная клиника, г. Гродно</p>
+            </div>
+        </div>
 
         <a href="https://www.instagram.com/mokryj.nos/" target="_blank" rel="noopener">
-            <img src="logo.gif"
-                 style="filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));"
-                 width="101"
-                 height="97"
-                 alt="Мокрый Нос — ветеринарная клиника в Гродно">
+            <img src="logo.gif" style="filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.3)); border-radius: 50%;" width="90" height="90" alt="Логотип Мокрый Нос">
         </a>
 
-        <img src="cat.png" width="70" height="70" alt="">
-        <div class="contact-info">
-            <p>🕒 Пн-Сб 12:00-21:00,<br> Вс 12:00-17:00</p>
-            <p>📍 пр-т Космонавтов 100/111,<br> каб. 113</p>
+        <div class="header-contact">
+            <div class="contact-info">
+                <p>🕒 Пн-Сб 12:00-21:00, Вс 12:00-17:00</p>
+                <p>📍 пр-т Космонавтов 100/111, каб. 113</p>
+            </div>
+            <a href="tel:+375339133911" class="call-button">Позвонить</a>
         </div>
-        <a href="tel:+375339133911" class="call-button">Позвонить</a>
     </header>
 
+    <!-- НАВИГАЦИЯ -->
     <nav>
-        <button class="burger" aria-label="Открыть меню" aria-expanded="false">☰</button>
+        <button class="burger" aria-label="Открыть меню" aria-expanded="false">☰ Меню</button>
         <ul class="nav-menu">
             <li class="dropdown">
                 <a href="#client">Клиентам ▼</a>
                 <div class="dropdown-content">
                     <a href="#about">О нас</a>
                     <a href="#staff">Персонал</a>
-                    <a href="https://docs.google.com/document/d/1CRLxEDJ8Nrq0594N-qjYQyT7IhCiFVjLTYQfLIwdAoY/export?format=docx"
-                       target="_blank" rel="noopener">Договор оферты</a>
+                    <a href="https://docs.google.com/document/d/1CRLxEDJ8Nrq0594N-qjYQyT7IhCiFVjLTYQfLIwdAoY/export?format=docx" target="_blank" rel="noopener">Договор оферты</a>
                 </div>
             </li>
-
             <li class="dropdown">
                 <a href="#services">Услуги ▼</a>
                 <div class="dropdown-content">
@@ -325,25 +94,23 @@
                     <a href="javascript:void(0)" onclick="openSheetModal('208984300')">Хирургия</a>
                 </div>
             </li>
-
             <li><a href="#contacts">Контакты</a></li>
         </ul>
     </nav>
 
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
     <main>
         <section id="about" class="section-block">
             <h2>О нашей клинике</h2>
             <p>Наша миссия — дать чуть больше, чем мы можем, и сделать всё возможное, чтобы спасти жизнь четвероногого друга.</p>
-            <p>&nbsp;</p>
             <p>Мы не навязываем ненужные услуги и исследования. Единственным поводом провести какую-либо манипуляцию с вашим питомцем для нас является только медицинская необходимость.<br>
-                Наши врачи не остановились на получении высшего образования, а стажировались в лучших ветеринарных клиниках Беларуси и России и продолжают учиться: регулярно проходят курсы повышения квалификации и посещают конференции.</p>
-            <p>&nbsp;</p>
-            <p>Что отличает нас от других клиник?</p>
-            <p><br>
+            Наши врачи не остановились на получении высшего образования, а стажировались в лучших ветеринарных клиниках Беларуси и России и продолжают учиться: регулярно проходят курсы повышения квалификации и посещают конференции.</p>
+            <p><strong>Что отличает нас от других клиник?</strong></p>
+            <p>
                 — Мы занимаемся диагностикой, выявляем причины болезни и вникаем в суть ради спасения как можно большего числа жизней животных.<br>
                 — В нашей клинике работает кардиолог — единственный в городе Гродно и по всей Гродненской области.<br>
-                — В лаборатории часть анализов выполняется на анализаторах, а часть исследует врач через микроскоп — с человеческим глазом не сравнится ни один автоматический анализатор.</p>
-            <p>&nbsp;</p>
+                — В лаборатории часть анализов выполняется на анализаторах, а часть исследует врач через микроскоп — с человеческим глазом не сравнится ни один автоматический анализатор.
+            </p>
             <p>Любовь к животным, профессионализм врачей и современное оборудование помогает оказать комплексную помощь каждому хвостатому другу в день обращения, взять необходимые анализы для уточнения диагноза и назначить дальнейшее лечение.</p>
         </section>
 
@@ -351,26 +118,18 @@
             <h2>Наш персонал</h2>
             <div class="employees-container">
                 <div class="employee-card">
-                    <img src="Томашевич-6-1024x1536.jpg"
-                         alt="Томашевич Анастасия Сергеевна — ветеринарный врач"
-                         class="employee-photo"
-                         loading="lazy"
-                         onclick="openModal(this)">
+                    <img src="Томашевич-6-1024x1536.jpg" alt="Томашевич Анастасия Сергеевна" class="employee-photo" loading="lazy" onclick="openModal(this)">
                     <div class="employee-info">
                         <h3>Томашевич Анастасия Сергеевна</h3>
-                        <p>Специализация: Терапия, Эндокринология, УЗИ диагностика, лаб. диагностика.</p>
+                        <p><strong>Специализация:</strong> Терапия, Эндокринология, УЗИ диагностика, лаб. диагностика.</p>
                     </div>
                 </div>
 
                 <div class="employee-card">
-                    <img src="Шимак-1-1-1024x1536.jpg"
-                         alt="Шимак Анастасия Валерьевна — ветеринарный врач-кардиолог"
-                         class="employee-photo"
-                         loading="lazy"
-                         onclick="openModal(this)">
+                    <img src="Шимак-1-1-1024x1536.jpg" alt="Шимак Анастасия Валерьевна" class="employee-photo" loading="lazy" onclick="openModal(this)">
                     <div class="employee-info">
                         <h3>Шимак Анастасия Валерьевна</h3>
-                        <p>Специализация: Кардиология, Терапия.</p>
+                        <p><strong>Специализация:</strong> Кардиология, Терапия.</p>
                     </div>
                 </div>
             </div>
@@ -399,29 +158,26 @@
         </section>
 
         <div class="map-container">
-            <iframe
-                src="https://yandex.by/map-widget/v1/-/CHFYv49B"
-                allowfullscreen="true"
-                class="yandex-map"
-                loading="lazy"
-                title="Карта расположения клиники"></iframe>
+            <iframe src="https://yandex.by/map-widget/v1/-/CHFYv49B" allowfullscreen="true" class="yandex-map" loading="lazy" title="Карта проезда"></iframe>
         </div>
     </main>
 
+    <!-- ПОДВАЛ -->
     <footer>
-        <p>© Мокрый Нос</p>
-        <p>Телефон: <a href="tel:+375339133911" style="color: white;">+375 339 13-39-11</a></p>
+        <p style="font-size: 18px; margin-bottom: 10px;"><strong>© Мокрый Нос</strong></p>
+        <p>Телефон: <a href="tel:+375339133911">+375 339 13-39-11</a></p>
         <p>Адрес: пр-т Космонавтов 100/111, каб. 113, г. Гродно</p>
-        <p><a href="https://www.instagram.com/mokryj.nos/" target="_blank" rel="noopener" style="color: white;">Instagram</a></p>
-
+        <p style="margin-top: 15px;"><a href="https://www.instagram.com/mokryj.nos/" target="_blank" rel="noopener">Мы в Instagram</a></p>
+        
         <!-- Счётчик посещений -->
-        <a href="https://www.hitwebcounter.com" target="_blank" rel="noopener">
-            <img src="https://hitwebcounter.com/counter/counter.php?page=19937566&style=0006&nbdigits=5&type=page&initCount=0"
-                 title="Counter Widget" alt="Счётчик посещений">
-        </a>
+        <div style="margin-top: 20px;">
+            <a href="https://www.hitwebcounter.com" target="_blank" rel="noopener">
+                <img src="https://hitwebcounter.com/counter/counter.php?page=19937566&style=0006&nbdigits=5&type=page&initCount=0" title="Counter Widget" alt="Счётчик посещений" style="border: 0;">
+            </a>
+        </div>
     </footer>
 
-    <!-- Кнопка «наверх» -->
+    <!-- Кнопка вверх -->
     <a href="#" class="back-to-top" aria-label="Наверх">↑</a>
 
     <!-- Модальное окно: фото сотрудника -->
@@ -441,21 +197,20 @@
         </div>
     </div>
 
+    <!-- СКРИПТЫ -->
     <script>
-        /* ===== Фото-модалка ===== */
+        /* ===== Модалка с фото ===== */
         function openModal(img) {
-            const modalImg = document.getElementById('modalImage');
-            modalImg.src = img.src;
-            modalImg.alt = img.alt;
+            document.getElementById('modalImage').src = img.src;
             document.getElementById('photoModal').classList.add('active');
         }
         function closeModal() {
             document.getElementById('photoModal').classList.remove('active');
         }
 
-        /* ===== Модалка с прайсом ===== */
+        /* ===== Модалка с прайсом Google Sheets ===== */
         const BASE_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2DN5PCwXjhnlQdG5pW5LUk1v7jjo9RrHCwWxY8eJK0NpVNWunZqadt5PfRBjNzVUMeibkhomGCxfo/pubhtml?";
-
+        
         function openSheetModal(gid) {
             const loading = document.getElementById('sheetLoading');
             const iframe = document.getElementById('sheetIframe');
@@ -469,35 +224,43 @@
             document.getElementById('sheetIframe').src = '';
         }
 
-        /* ===== Закрытие по Esc ===== */
+        /* ===== Закрытие модалок ===== */
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeModal();
                 closeSheetModal();
             }
         });
-
-        /* ===== Закрытие по клику вне контента ===== */
         window.addEventListener('click', (e) => {
             if (e.target.classList.contains('modal')) {
                 e.target.classList.remove('active');
             }
         });
 
-        /* ===== Бургер-меню ===== */
+        /* ===== Бургер-меню (Мобильные) ===== */
         const burger = document.querySelector('.burger');
         const navEl = document.querySelector('nav');
+        
         burger.addEventListener('click', () => {
             const isOpen = navEl.classList.toggle('nav-open');
             burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            burger.innerHTML = isOpen ? '✕ Закрыть' : '☰ Меню';
         });
 
-        /* ===== Мобильное выпадающее меню ===== */
+        /* ===== Выпадающее меню (Мобильные) ===== */
         document.querySelectorAll('.dropdown > a').forEach(link => {
             link.addEventListener('click', (e) => {
+                // Работает только если ширина экрана 768px и меньше
                 if (window.innerWidth <= 768) {
-                    e.preventDefault();
-                    link.parentElement.classList.toggle('open');
+                    e.preventDefault(); 
+                    const parent = link.parentElement;
+                    
+                    // Закрываем другие вкладки при открытии новой
+                    document.querySelectorAll('.dropdown').forEach(item => {
+                        if (item !== parent) item.classList.remove('open');
+                    });
+
+                    parent.classList.toggle('open');
                 }
             });
         });
