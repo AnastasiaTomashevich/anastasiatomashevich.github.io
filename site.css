@@ -559,3 +559,9 @@ html[data-vision=gold]{--fg:#ffe45c}
 [data-vision] .map{height:100svh}
 .no-photos :is(.dog.pet,.cat.pet,.photo,.placeholder){display:none!important}
 @media print{.vision-bar,.paw-frame svg{display:none!important}}
+#pet-tip u{text-underline-offset:.18em;text-decoration-thickness:.1em}
+.friends:before{bottom:1.55rem}
+.tip-count{display:block;width:fit-content;margin:.65rem auto 0;padding:.12rem .58rem;border-radius:2rem;color:var(--ink);background:#dbece2;font:700 .85rem/1.45 system-ui;font-variant-numeric:tabular-nums}
+.helpers[data-speaker="kitten"] .kitten .tip-count,.helpers[data-speaker="puppy"] .puppy .tip-count{background:#fff0ac}
+[data-vision] .friend .tip-count{background:transparent!important;border:1px solid;padding:0 .15em}
+[data-vision] .friend{min-width:3.2rem}

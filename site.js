@@ -398,9 +398,19 @@ for(const choice of ['yes','no'])$('#'+choice+'-stats').addEventListener('click'
   };
   for(const friend of $$('.friend')){
     const name=friend.dataset.friend;
+    const count=document.createElement('span');
+    count.className='tip-count';
+    const label=friend.getAttribute('aria-label');
+    friend.append(count);
+    function position(n){
+      count.textContent=n+'/'+messages[name].length;
+      friend.setAttribute('aria-label',label+', '+(n?n+' из '+messages[name].length:'всего '+messages[name].length));
+    }
+    position(0);
     let next=0, timer, hoveredAt=-Infinity;
     function speak(){
       helpers.dataset.speaker=name;
+      position(next+1);
       tip.textContent=messages[name][next];
       next=(next+1)%messages[name].length;
       clearTimeout(timer);
