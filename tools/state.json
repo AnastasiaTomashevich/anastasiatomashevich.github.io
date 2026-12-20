@@ -4,55 +4,55 @@
  "offer_date": "20.12.2026",
  "pages": {
   "": {
-   "hash": "7f1f3ff8f3706a32fa2946a8a336e67409843e50ab4ab6cea4e80206ff7b3ba0",
+   "hash": "1246cfc7ae7908588f37d51d887e1a868f23f96baa6a28032ded53db596dec75",
    "modified": "2026-12-20"
   },
   "uslugi/": {
-   "hash": "f526e714f63a90324dc61965eaa6cb806c51582d40fadc637fbfa67b431a2502",
+   "hash": "409a4f7c368ed9e31d6df80613511175cd92a38ce01118509f46c34fce4a0a6b",
    "modified": "2026-12-20"
   },
   "uslugi/konsultacii/": {
-   "hash": "fd2e05328137b4e20a97d0b4bc2460fd0be45b04cddadb171290e2db427e1211",
+   "hash": "878ec0432b535dde5c42099cf6d3709f35750c04150d29b72ae4e7770542e9e1",
    "modified": "2026-12-20"
   },
   "uslugi/analizy/": {
-   "hash": "23230fe71bfc0be73ce4c625611c113d967155ac676561e87c00a436eaca091f",
+   "hash": "23c009c90082657fdd5a896b7b3a50ce59f7b08a9a81678e728fe7dea1888883",
    "modified": "2026-12-20"
   },
   "uslugi/uzi-ekg/": {
-   "hash": "d0b2418111184d8a3dd7386e18823c8f2cbfec030358a91d7a9ec16472a3f86c",
+   "hash": "94acbb9ece488114cfe1d2bc7327b1db30327874f1e632911edb603979693bbe",
    "modified": "2026-12-20"
   },
   "uslugi/terapiya/": {
-   "hash": "4ff688fb2f2a5d74d26304812b9be99c3d37a47a986a6da6989ec9345c45476a",
+   "hash": "db7c0b5cbd52039a39b7ee68452a9a8fedcece079f16be6006d7b41211aa2518",
    "modified": "2026-12-20"
   },
   "uslugi/vakcinaciya/": {
-   "hash": "c16413868deb86959fcb68360d6b84229fe83f6a480790db6673af8094a738c3",
+   "hash": "9ea54916db9553d5ed9eddc1883ad0fb39452850492a9ce5f2345e4e41147095",
    "modified": "2026-12-20"
   },
   "uslugi/hirurgiya/": {
-   "hash": "ef282c02762fc6209f261b47cad1948a858621a586f4f0066968c819034366c4",
+   "hash": "3fb416c767f2a8dd671fbfa28c7481a8428da22a751dc18a399e20ed6aabab77",
    "modified": "2026-12-20"
   },
   "uslugi/kardiolog/": {
-   "hash": "e32c85f575be1f050e99d80a335dac678a041f3f77c9be7ae082e62444bc2eaa",
+   "hash": "44ccde83a480fecfcd67dcea52200498d27f58eac7c6d8998320a4288115648f",
    "modified": "2026-12-20"
   },
   "uslugi/sterilizaciya/": {
-   "hash": "1ead370d982cbda85e75e8a5442ab33c9f421e3ff0007603e130bd8180de6d31",
+   "hash": "ad74278ce789f6e2621ed098a1d9971ef9bb23ecc0d0683c500aa61d682e4bd2",
    "modified": "2026-12-20"
   },
   "uslugi/stomatolog/": {
-   "hash": "1e67cf14f523a091bb2fa8086fbd27fb5a5aed8b63a1483e9b66bfdf33d94808",
+   "hash": "8bf1c3279c96d4da5dfa0f65e57e906876252d0094d203faca5a0ac7823ed7fa",
    "modified": "2026-12-20"
   },
   "uslugi/oftalmolog/": {
-   "hash": "7524125f47fb3303be28e215c0cc4e02bcb133c703ef1b62f93a99d49571e878",
+   "hash": "6fa1c11dd5dcb4760d15d73cb0d2bab1e0fc16d288bb5ff46a263296419fe87b",
    "modified": "2026-12-20"
   },
   "uslugi/ortoped/": {
-   "hash": "5406d1cb732f3d9b7d9cc12768a87c8f54a92c26c263d5f72a15e72ac46410fc",
+   "hash": "eecc163c015fc2abd4fccb95a4a74e65419a457da234a91a6dbcb9f50fc3c4d0",
    "modified": "2026-12-20"
   }
  }
