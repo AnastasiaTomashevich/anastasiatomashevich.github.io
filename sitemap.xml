@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://vetdapamoga.by/</loc>
-  </url>
+<url><loc>https://vetdapamoga.by/</loc></url>
+<url><loc>https://vetdapamoga.by/uslugi/</loc></url>
+<url><loc>https://vetdapamoga.by/uslugi/konsultacii/</loc></url>
+<url><loc>https://vetdapamoga.by/uslugi/analizy/</loc></url>
+<url><loc>https://vetdapamoga.by/uslugi/uzi-ekg/</loc></url>
+<url><loc>https://vetdapamoga.by/uslugi/terapiya/</loc></url>
+<url><loc>https://vetdapamoga.by/uslugi/vakcinaciya/</loc></url>
+<url><loc>https://vetdapamoga.by/uslugi/hirurgiya/</loc></url>
 </urlset>

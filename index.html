@@ -1,617 +1,241 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta charset="UTF-8">
-
-    <meta name="description" content="Ветеринарная клиника 'Мокрый Нос' в Гродно. УЗИ, анализы, вакцинация, терапия. Опытные врачи, современное оборудование. Работаем ежедневно.">
-    <meta name="keywords" content="ветеринар Гродно, клиника для животных, лечение собак, лечение кошек, УЗИ животным, анализы животным">
-
-    <!-- Canonical -->
-    <link rel="canonical" href="https://vetdapamoga.by/">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Мокрый Нос — Ветеринарная клиника г. Гродно">
-    <meta property="og:description" content="УЗИ, анализы, вакцинация, терапия. Опытные врачи, современное оборудование. Работаем ежедневно.">
-    <meta property="og:image" content="https://vetdapamoga.by/logo.gif">
-    <meta property="og:url" content="https://vetdapamoga.by/">
-    <meta property="og:locale" content="ru_RU">
-    <meta name="twitter:card" content="summary_large_image">
-
-    <!-- Favicon -->
-    <link rel="icon" href="https://vetdapamoga.by/favicon.png" type="image/x-icon">
-    <link rel="shortcut icon" href="https://vetdapamoga.by/favicon.png" type="image/x-icon">
-
-    <link rel="stylesheet" href="styles.css">
-    <title>Мокрый Нос - Ветеринарная клиника г.Гродно</title>
-
-    <!-- Schema.org -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "VeterinaryCare",
-      "name": "Мокрый Нос",
-      "image": "https://vetdapamoga.by/logo.gif",
-      "url": "https://vetdapamoga.by/",
-      "telephone": "+375339133911",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "пр-т Космонавтов 100/111, каб. 113",
-        "addressLocality": "Гродно",
-        "addressCountry": "BY"
-      },
-      "openingHoursSpecification": [
-        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "12:00", "closes": "21:00"},
-        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "17:00"}
-      ],
-      "sameAs": ["https://www.instagram.com/mokryj.nos/"]
-    }
-    </script>
-
-    <style>
-        /* ===== Сброс ===== */
-        .employee-card *, .contacts-grid *, .modal * { box-sizing: border-box; }
-
-        /* ===== Стильный бургер (Анимированный) ===== */
-        .burger {
-            display: none;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            padding: 10px;
-            margin: 10px 15px;
-            width: 44px;
-            height: 44px;
-            position: relative;
-            z-index: 1005;
-        }
-        .burger span {
-            display: block;
-            width: 30px;
-            height: 3px;
-            background-color: #2c3e50;
-            margin: 6px auto;
-            transition: all 0.3s ease-in-out;
-            border-radius: 2px;
-        }
-        /* Анимация превращения в крестик */
-        nav.nav-open .burger span:nth-child(1) {
-            transform: translateY(9px) rotate(45deg);
-        }
-        nav.nav-open .burger span:nth-child(2) {
-            opacity: 0;
-        }
-        nav.nav-open .burger span:nth-child(3) {
-            transform: translateY(-9px) rotate(-45deg);
-        }
-
-        /* ===== Базовые стили для ПК (десктоп) ===== */
-        .dropdown:hover .dropdown-content,
-        .dropdown:focus-within .dropdown-content {
-            display: block;
-        }
-
-        /* ===== Карточки сотрудников ===== */
-        .employees-container { max-width: 1200px; margin: 0 auto; }
-        .employee-card {
-            display: flex; gap: 30px; margin-bottom: 40px; background: white;
-            padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-        }
-        .employee-card:hover { transform: translateY(-5px); }
-        .employee-photo {
-            width: 200px; height: 300px; object-fit: cover; border-radius: 10px;
-            cursor: pointer; transition: transform 0.3s ease; flex-shrink: 0;
-        }
-        .employee-photo:hover { transform: scale(1.03); }
-        .employee-info { flex: 1; }
-        .employee-info h3 { color: #2c3e50; margin-bottom: 15px; font-size: 1.3em; }
-        .employee-info p { color: #666; margin-bottom: 10px; }
-
-        /* ===== Контакты ===== */
-        .contacts-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px; margin-top: 20px;
-        }
-        .contact-item {
-            background: #fff; padding: 20px; border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-        }
-        .contact-item h3 { color: #2c3e50; margin-bottom: 10px; font-size: 1.1em; }
-        .contact-item p { color: #555; }
-        .contact-item a { color: #17a2b8; text-decoration: none; }
-        .contact-item a:hover { text-decoration: underline; }
-
-        /* ===== Модальные окна ===== */
-        .modal {
-            display: none; 
-            position: fixed; 
-            inset: 0; 
-            background: rgba(0,0,0,0.85);
-            justify-content: center; 
-            align-items: center; 
-            z-index: 9999;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        .modal.active { 
-            display: flex; 
-            opacity: 1;
-        }
-        .modal-content { 
-            position: relative; 
-            width: 100%; 
-            height: 100%; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center;
-        }
-        
-        .modal-img {
-            max-width: 95%; 
-            max-height: 90vh; 
-            width: auto; 
-            height: auto;
-            object-fit: contain; 
-            border-radius: 5px;
-        }
-
-        /* ===== Модалка с прайсом ===== */
-        .sheet-wrapper {
-            width: 90vw; 
-            height: 85vh; 
-            max-width: 1200px; 
-            background: #fff;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            position: relative;
-        }
-        #sheetIframe {
-            width: 100%; 
-            height: 100%; 
-            border: none;
-            background: #fff; 
-            display: block;
-        }
-        #sheetLoading {
-            position: absolute; 
-            top: 50%; 
-            left: 50%; 
-            transform: translate(-50%, -50%);
-            color: #333; 
-            background: #fff; 
-            font-size: 18px;
-            padding: 15px 30px; 
-            border-radius: 8px; 
-            z-index: 2;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-
-        .close {
-            position: fixed; 
-            top: 15px; 
-            right: 25px; 
-            color: #fff; 
-            background: rgba(0,0,0,0.5);
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            font-size: 40px; 
-            font-weight: bold; 
-            line-height: 1; 
-            cursor: pointer; 
-            z-index: 10001;
-            transition: transform 0.2s, background 0.2s; 
-            user-select: none;
-        }
-        .close:hover { 
-            transform: rotate(90deg); 
-            background: rgba(255,0,0,0.8);
-        }
-
-        /* ===== Кнопка «наверх» ===== */
-        .back-to-top {
-            position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px;
-            background: #17a2b8; color: #fff; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 24px; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            z-index: 999; transition: background 0.3s, transform 0.3s;
-        }
-        .back-to-top:hover { background: #138496; transform: translateY(-3px); }
-
-        /* =========================================
-           МОБИЛЬНАЯ ВЕРСИЯ
-           ========================================= */
-        @media (max-width: 768px) {
-            .burger { display: block; }
-            
-            /* Скрываем меню по умолчанию */
-            nav .nav-menu {
-                display: none !important; 
-                flex-direction: column;
-                width: 100%;
-                background: #fff;
-                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-                margin: 0;
-                padding: 0;
-                list-style: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                z-index: 1000;
-            }
-
-            /* Показываем меню при клике */
-            nav.nav-open .nav-menu {
-                display: flex !important;
-            }
-
-            /* Стилизация пунктов меню */
-            nav .nav-menu > li {
-                width: 100%;
-                margin: 0;
-                padding: 0;
-                border-bottom: 1px solid #eee;
-            }
-
-            nav .nav-menu > li > a {
-                display: block;
-                padding: 15px 20px;
-                font-size: 16px;
-                color: #333;
-                text-decoration: none;
-                font-weight: bold;
-            }
-
-            /* Скрываем выпадающие списки полностью */
-            nav .dropdown-content {
-                display: none !important;
-                position: static !important;
-                width: 100%;
-                background: #f9f9f9;
-                box-shadow: none !important;
-                padding: 0;
-                margin: 0;
-                border-top: 1px solid #eee;
-            }
-
-            /* Показываем выпадающий список только при наличии класса .open */
-            nav .dropdown.open .dropdown-content {
-                display: block !important;
-            }
-
-            nav .dropdown-content a {
-                display: block;
-                padding: 12px 20px 12px 40px;
-                color: #555;
-                text-decoration: none;
-                border-bottom: 1px solid #eee;
-                font-size: 15px;
-            }
-            
-            nav .dropdown-content a:last-child {
-                border-bottom: none;
-            }
-
-            /* Адаптация карточек */
-            .employee-card { flex-direction: column; }
-            .employee-photo { width: 100%; height: auto; max-height: 400px; }
-            
-            /* Модалка с прайсом на весь экран для телефона */
-            .sheet-wrapper {
-                width: 100vw;
-                height: 100vh;
-                max-width: 100%;
-                max-height: 100%;
-                border-radius: 0;
-            }
-            .close { 
-                top: 10px; 
-                right: 15px; 
-                width: 44px; 
-                height: 44px; 
-                font-size: 32px; 
-            }
-            .back-to-top { width: 44px; height: 44px; bottom: 20px; right: 20px; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Мокрый Нос — ветеринарная клиника в Гродно</title>
+  <meta name="description" content="Ветеринарная клиника «Мокрый Нос» в Гродно. Приём кошек и собак, кардиология, УЗИ, анализы, вакцинация и хирургия. Пр-т Космонавтов, 100/111, каб. 113.">
+  <meta name="theme-color" content="#ffe788">
+  <link rel="canonical" href="https://vetdapamoga.by/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Мокрый Нос — ветеринарная клиника в Гродно">
+  <meta property="og:description" content="Услуги и цены, врачи, часы приёма и маршрут до клиники на проспекте Космонавтов, 100/111.">
+  <meta property="og:image" content="https://vetdapamoga.by/assets/spaniel.webp">
+  <meta property="og:url" content="https://vetdapamoga.by/">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json" id="clinic-schema">{"@context":"https://schema.org","@type":"VeterinaryCare","@id":"https://vetdapamoga.by/#clinic","url":"https://vetdapamoga.by/","name":"Мокрый Нос","legalName":"ООО «Ветеринарная клиника „Мокрый Нос“»","taxID":"591041810","telephone":"+375339133911","currenciesAccepted":"BYN","image":"https://vetdapamoga.by/assets/spaniel.webp","logo":"https://vetdapamoga.by/assets/paw.svg","sameAs":["https://www.instagram.com/mokryj.nos/"],"hasMap":"https://yandex.by/maps/org/mokry_nos/68839512439/","address":{"@type":"PostalAddress","addressCountry":"BY","addressLocality":"Гродно","postalCode":"230013","streetAddress":"пр-т Космонавтов 100/111, каб. 113"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"12:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday"],"opens":"12:00","closes":"17:00"}],"employee":[{"@type":"Person","name":"Томашевич Анастасия Сергеевна","jobTitle":"Ветеринарный врач","description":"Терапия, Эндокринология, УЗИ диагностика, лаб. диагностика.","image":"https://vetdapamoga.by/assets/team/0836b0595b1747a5aa23bc38.jpg"},{"@type":"Person","name":"Шимак Анастасия Валерьевна","jobTitle":"Ветеринарный врач","description":"Кардиология, Терапия.","image":"https://vetdapamoga.by/assets/team/e1ce79a30c9598eb3ba2e2b5.jpg"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Услуги и цены","url":"https://vetdapamoga.by/uslugi/","itemListElement":[{"@type":"OfferCatalog","name":"Консультации","url":"https://vetdapamoga.by/uslugi/konsultacii/"},{"@type":"OfferCatalog","name":"Лабораторные анализы","url":"https://vetdapamoga.by/uslugi/analizy/"},{"@type":"OfferCatalog","name":"УЗИ и ЭКГ","url":"https://vetdapamoga.by/uslugi/uzi-ekg/"},{"@type":"OfferCatalog","name":"Терапия","url":"https://vetdapamoga.by/uslugi/terapiya/"},{"@type":"OfferCatalog","name":"Вакцинация","url":"https://vetdapamoga.by/uslugi/vakcinaciya/"},{"@type":"OfferCatalog","name":"Хирургия","url":"https://vetdapamoga.by/uslugi/hirurgiya/"}]}}</script>
+  <link rel="icon" href="assets/paw.svg?v=2" type="image/svg+xml">
+  <link rel="preload" href="assets/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="site.css?v=5">
+  <script defer src="price-core.js?v=5"></script>
+  <script defer src="site.js?v=5"></script>
 </head>
 <body>
-    <header>
-        <article>
-            <h1>Мокрый Нос</h1>
-            <p>ветеринарная клиника</p>
-            <p>г.Гродно</p>
-        </article>
-
-        <img src="dog.png" width="70" height="70" alt="">
-
-        <a href="https://www.instagram.com/mokryj.nos/" target="_blank" rel="noopener">
-            <img src="logo.gif"
-                 style="filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));"
-                 width="101"
-                 height="97"
-                 alt="Мокрый Нос — ветеринарная клиника в Гродно">
-        </a>
-
-        <img src="cat.png" width="70" height="70" alt="">
-        <div class="contact-info">
-            <p>🕒 Пн-Сб 12:00-21:00,<br> Вс 12:00-17:00</p>
-            <p>📍 пр-т Космонавтов 100/111,<br> каб. 113</p>
-        </div>
-        <a href="tel:+375339133911" class="call-button">Позвонить</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.9 3.4a2 2 0 0 0-2.3-1.1l-2 .6c-1 .3-1.6 1.2-1.5 2.3 1.5 8.6 8 15.1 16.7 16.7a2.1 2.1 0 0 0 2.3-1.5l.6-2a2 2 0 0 0-1.1-2.4l-3.8-1.6a2 2 0 0 0-2.1.4l-1.7 1.6c-2.3-1.3-4.1-3.1-5.4-5.4l1.6-1.7a2 2 0 0 0 .4-2.1Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.7-8 12.2-8 12.2S4 15.7 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.85"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.75 2.2"/></symbol>
+    <symbol id="i-date" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4m8-4v4M8.8 15.4l2.2 2.1 4.4-4.4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.6"/><path d="m16.5 16.5 5 5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.7" cy="6.4" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-align" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4.5a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H5"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.6"/><path d="m16.5 16.5 5 5M7 10.6h7.2m-3.6-3.5v7"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M13.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5ZM13.5 2v6.5H20M8 13h8m-8 4h6"/></symbol>
+  </svg>
+  <a class="skip" href="#services">Перейти к услугам</a>
+  <main>
+  <div class="sun" id="top">
+    <header class="wrap topbar">
+      <a class="brand" href="#top"><img src="assets/paw.svg?v=2" alt="" width="50" height="50">Мокрый Нос</a>
+      <nav id="nav" aria-label="Основное меню">
+        <a href="#services">Услуги и цены</a>
+        <a href="#about">О клинике</a>
+        <a href="#staff">Врачи</a>
+        <a href="#client">Перед визитом</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="tel top-tel" aria-label="Позвонить в клинику +375 33 913-39-11" href="tel:+375339133911"><svg class="icon"><use href="#i-phone"/></svg><span>+375 (33) 913-39-11</span></a>
+      <button id="hamburger" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span></button>
     </header>
-
-    <!-- Обертка nav для позиционирования мобильного меню -->
-    <nav style="position: relative;">
-        <!-- Стильный бургер -->
-        <button class="burger" aria-label="Меню" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-        
-        <ul class="nav-menu">
-            <li class="dropdown">
-                <a href="#client">Клиентам ▼</a>
-                <div class="dropdown-content">
-                    <a href="#about">О нас</a>
-                    <a href="#staff">Персонал</a>
-                    <a href="https://docs.google.com/document/d/1CRLxEDJ8Nrq0594N-qjYQyT7IhCiFVjLTYQfLIwdAoY/export?format=docx"
-                       target="_blank" rel="noopener">Договор оферты</a>
-                </div>
-            </li>
-
-            <li class="dropdown">
-                <a href="#services">Услуги ▼</a>
-                <div class="dropdown-content">
-                    <a href="javascript:void(0)" onclick="openSheetModal('49344951')">Консультации</a>
-                    <a href="javascript:void(0)" onclick="openSheetModal('295994884')">Лабораторные услуги</a>
-                    <a href="javascript:void(0)" onclick="openSheetModal('955354986')">УЗИ</a>
-                    <a href="javascript:void(0)" onclick="openSheetModal('1107451888')">Терапия</a>
-                    <a href="javascript:void(0)" onclick="openSheetModal('176562154')">Вакцинация</a>
-                    <a href="javascript:void(0)" onclick="openSheetModal('208984300')">Хирургия</a>
-                </div>
-            </li>
-
-            <li><a href="#contacts">Контакты</a></li>
+    <section class="wrap cover" aria-labelledby="headline">
+      <div class="intro">
+        <h1 id="headline">Ветеринарная<br>клиника в&nbsp;Гродно</h1>
+        <p>Принимаем кошек и собак каждый день. Делаем прививки, проводим УЗИ и берём анализы.</p>
+        <div class="actions">
+          <button type="button" class="pill main-button" data-appointment aria-haspopup="dialog"><svg class="icon"><use href="#i-date"/></svg><span>Записаться<span class="wide-button"> на приём</span></span></button>
+          <a class="pill soft-button" href="#contacts">Как добраться</a>
+        </div>
+        <div class="essentials">
+          <a href="#contacts"><svg class="icon"><use href="#i-pin"/></svg>Пр-т Космонавтов, 100/111, каб. 113</a>
+          <div><svg class="icon"><use href="#i-clock"/></svg><span>Пн–Сб 12:00–21:00 <span class="split"></span> Вс 12:00–17:00</span></div>
+        </div>
+      </div>
+      <button type="button" class="dog pet" aria-label="Поиграть со спаниелем">
+        <span class="speech" aria-hidden="true">Гав!</span>
+        <img src="assets/spaniel.webp" srcset="assets/spaniel-small.webp 800w, assets/spaniel.webp 1254w" sizes="(max-width: 720px) 96vw, 52vw" fetchpriority="high" alt="Рыже-белый спаниель с мокрым носом" width="1254" height="1254">
+        <svg class="heart" aria-hidden="true" viewBox="0 0 108 94" fill="none"><path d="M43 83C23 58-3 15 18 7c14-5 25 14 29 31C59 15 92-1 99 19c7 21-27 44-56 64Z" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      </button>
+    </section>
+    <svg class="seam" aria-hidden="true" viewBox="0 0 1440 74" preserveAspectRatio="none"><path fill="currentColor" d="M0 34C240 80 436 62 680 40S1160-20 1440 32V74H0Z"/></svg>
+  </div>
+  <section class="wrap section services" id="services" aria-labelledby="price-title">
+    <div class="service-head">
+      <h2 id="price-title">Услуги и цены</h2>
+      <label class="search"><svg class="icon"><use href="#i-search"/></svg><input id="find" type="search" placeholder="Найти услугу" aria-label="Найти услугу во всех разделах" autocomplete="off"></label>
+    </div>
+    <div class="services-list" id="categories">
+      <a class="service" href="uslugi/konsultacii/index.html" data-price="49344951" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 56 56" aria-hidden="true">
+          <path d="M9 10v11c0 15 22 15 22 0V10M9 10h5m12 0h5M20 32v5a11 11 0 0 0 22 0v-7"/><path d="M14 8v5m12-5v5" stroke-width="4"/><circle cx="42" cy="23" r="7" fill="#ffda66"/><circle cx="42" cy="23" r="1.5" fill="currentColor"/>
+        </svg>
+        <span>Консультации</span><i></i>
+      </a>
+      <a class="service" href="uslugi/analizy/index.html" data-price="295994884" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 56 56" aria-hidden="true">
+          <path d="M17 7h22M21 7v15L8 42c-2 3 .3 7 4 7h32c3.7 0 6-4 4-7L35 22V7"/><path d="M15 31q6-3 13 0t13 0l7 11c2 3-.3 7-4 7H12c-3.7 0-6-4-4-7Z" fill="#a2d8be"/><circle cx="23" cy="40" r="1.5" fill="currentColor"/><circle cx="32.5" cy="37" r=".7"/><path d="M21 15h5m-5 6h4"/>
+        </svg>
+        <span>Лабораторные анализы</span><i></i>
+      </a>
+      <a class="service" href="uslugi/uzi-ekg/index.html" data-price="955354986" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 56 56" aria-hidden="true">
+          <rect x="5" y="9" width="46" height="32" rx="5"/><path d="M17 48h22m-15-7-2 7m10-7 2 7"/><path d="M28 34C2 19 24 10 28 20c5-10 26-1 0 14Z" fill="#ffb6a1"/>
+          <path d="M11 26h11l3-4 4 7 3-4h13"/>
+        </svg>
+        <span>УЗИ и ЭКГ</span><i></i>
+      </a>
+      <a class="service" href="uslugi/terapiya/index.html" data-price="1107451888" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 56 56" aria-hidden="true"><rect x="5" y="15" width="46" height="34" rx="6"/><path d="M19 15v-5q0-3 3-3h12q3 0 3 3v5"/><path d="M24 22h8v6h6v8h-6v6h-8v-6h-6v-8h6Z" fill="#ffb6a1"/></svg>
+        <span>Терапия</span><i></i>
+      </a>
+      <a class="service" href="uslugi/vakcinaciya/index.html" data-price="176562154" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 56 56" aria-hidden="true"><path d="m6 50 10-10m11-28 17 17m-11-3 9-9m-5-7 10 10M13 34l18-18 10 10-18 18-8-2Z"/><path d="m13 34 9-9 10 10-9 9-8-2Z" fill="#ffda66"/><path d="m19 28 3 3m2-8 3 3m2-8 3 3"/></svg>
+        <span>Вакцинация</span><i></i>
+      </a>
+      <a class="service" href="uslugi/hirurgiya/index.html" data-price="208984300" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 56 56" aria-hidden="true"><path d="M9 19v-5q0-5 5-5h28q5 0 5 5v5l-6 7H15Z" fill="#a2d8be"/><path d="M15 26v9a13 13 0 0 0 26 0v-9M24 17h8m-4-4v8"/><path d="m15 32 13-4 13 4v5c-1 12-24 13-26 0ZM24 36h8m-7 5h6"/></svg>
+        <span>Хирургия</span><i></i>
+      </a>
+    </div>
+    <span class="sr" id="matches" role="status"></span>
+    <div id="results" hidden></div>
+    <div class="options">
+      <a class="text-link full-price" href="uslugi/index.html" aria-haspopup="dialog" id="all-prices">Полный прайс-лист</a>
+      <div class="quick" aria-label="Быстрый поиск">
+        <button data-search="Первичный приём">Первичный приём</button>
+        <button data-search="УЗИ сердца">УЗИ сердца</button>
+        <button data-search="Прививки">Прививки</button>
+      </div>
+    </div>
+    <p class="service-foot">Цены в белорусских рублях. Итоговая стоимость зависит от процедур и расходных материалов.</p>
+  </section>
+  <section class="wrap section about" id="about" aria-labelledby="about-title">
+    <button class="cat pet" type="button" aria-label="Поиграть с котом"><img src="assets/tabby.webp" alt="Серый полосатый кот тянется лапой" width="1260" height="840" loading="lazy"><span class="speech" aria-hidden="true">Мур-р!</span></button>
+    <div>
+      <h2 id="about-title">О клинике</h2>
+      <p>В нашей клинике приём начинается с разговора. Вы рассказываете, что изменилось в поведении и самочувствии питомца. Врач осматривает его и объясняет, какие исследования нужны и почему.</p>
+      <p>У нас есть своя лаборатория. Часть анализов выполняем на анализаторах, а часть образцов врач исследует под микроскопом. В клинике можно пройти УЗИ, сделать ЭКГ и обратиться к кардиологу.</p>
+      <a class="text-link" href="#staff">Познакомиться с врачами</a>
+    </div>
+  </section>
+  <section class="wrap section staff" id="staff" aria-labelledby="staff-title">
+    <h2 id="staff-title">Наши врачи</h2>
+    <div class="duo"><!--team-->
+      <article class="doctor" data-name="Томашевич Анастасия Сергеевна"><button class="photo" aria-label="Увеличить фото — Томашевич Анастасия Сергеевна" aria-haspopup="dialog"><img src="assets/team/0836b0595b1747a5aa23bc38.jpg" alt="Томашевич Анастасия Сергеевна" width="1024" height="1536" loading="lazy"><svg class="icon"><use href="#i-zoom"/></svg></button>
+        <div><h3>Томашевич<br> Анастасия Сергеевна</h3><p>Ветеринарный врач</p><p>Терапия, Эндокринология, УЗИ диагностика, лаб. диагностика.</p>
+        <button data-appointment class="text-link" aria-haspopup="dialog">Записаться к врачу</button></div></article>
+      <article class="doctor" data-name="Шимак Анастасия Валерьевна"><button class="photo" aria-label="Увеличить фото — Шимак Анастасия Валерьевна" aria-haspopup="dialog"><img src="assets/team/e1ce79a30c9598eb3ba2e2b5.jpg" alt="Шимак Анастасия Валерьевна" width="1024" height="1536" loading="lazy"><svg class="icon"><use href="#i-zoom"/></svg></button>
+        <div><h3>Шимак<br> Анастасия Валерьевна</h3><p>Ветеринарный врач</p><p>Кардиология, Терапия.</p>
+        <button data-appointment class="text-link" aria-haspopup="dialog">Записаться к врачу</button></div></article>
+    <!--/team--></div>
+  </section>
+  <section class="wrap section before" id="client" aria-labelledby="before-title">
+    <div>
+      <h2 id="before-title">Перед визитом</h2>
+      <a class="doc text-link" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1CRLxEDJ8Nrq0594N-qjYQyT7IhCiFVjLTYQfLIwdAoY/export?format=pdf"><svg class="icon"><use href="#i-doc"/></svg>Публичная оферта (PDF)</a>
+      <a class="backup" target="_blank" rel="noopener" href="dogovor.pdf">Копия на сайте от 20.12.2026</a>
+    </div>
+    <div class="questions">
+      <details><summary>Как записаться на приём?<i></i></summary><p>Позвоните по номеру <a href="tel:+375339133911">+375 (33) 913-39-11</a> или подойдите в клинику в часы работы. Если нужен конкретный врач, назовите его при записи. График специалиста может отличаться от часов работы клиники.</p></details>
+      <details><summary>Как привезти питомца?<i></i></summary><p>Для кошек и небольших собак подготовьте переноску. Собаку, которая идёт на поводке, приведите в наморднике. Во время осмотра врач может попросить вас подержать питомца.</p></details>
+      <details><summary>Как подготовиться к УЗИ или анализам?<i></i></summary><p>Подготовка зависит от исследования. При записи назовите назначенную процедуру и уточните у врача, как подготовить питомца и нужно ли что-то взять с собой.</p></details>
+      <details><summary>Что входит в стоимость приёма?<i></i></summary><p>Врач расспросит вас о состоянии питомца, проведёт осмотр и даст рекомендации. Дополнительные манипуляции, исследования и расходные материалы оплачиваются отдельно. Можно заранее обсудить примерную стоимость с врачом.</p></details>
+      <details><summary>Где посмотреть условия оказания услуг?<i></i></summary><p>Порядок приёма, условия оплаты и правила клиники собраны в договоре. <a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1CRLxEDJ8Nrq0594N-qjYQyT7IhCiFVjLTYQfLIwdAoY/export?format=docx">Скачать договор оферты (DOCX)</a>.</p></details>
+    </div>
+  </section>
+  <section class="contact-bg" id="contacts" aria-labelledby="contact-title">
+    <div class="wrap contacts">
+      <div>
+        <h2 id="contact-title">Контакты</h2>
+        <address>
+          <a href="tel:+375339133911"><svg class="icon"><use href="#i-phone"/></svg>+375 (33) 913-39-11</a>
+          <div><svg class="icon"><use href="#i-pin"/></svg><span>Гродно, пр-т Космонавтов, 100/111<br>Кабинет 113</span></div>
+          <div><svg class="icon"><use href="#i-clock"/></svg><span>Пн–Сб&nbsp; 12:00–21:00<br>Вс&nbsp; 12:00–17:00</span></div>
+          <a href="https://www.instagram.com/mokryj.nos/" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-ig"/></svg>@mokryj.nos</a>
+        </address>
+        <a class="pill route" href="https://yandex.by/maps/org/mokry_nos/68839512439/?ll=23.892736%2C53.673064&amp;z=18" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>Открыть в Яндекс Картах</a>
+      </div>
+      <div class="map"><button type="button" class="expand" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>На весь экран</button><iframe title="Ветклиника «Мокрый Нос» на карте Гродно" loading="lazy" src="https://yandex.by/map-widget/v1/-/CHFYv49B" allowfullscreen></iframe></div>
+    </div>
+  </section>
+  </main>
+  <footer>
+    <div class="wrap bottom">
+      <a class="brand" href="#top"><img src="assets/paw.svg?v=2" width="46" height="46" alt="">Мокрый Нос</a>
+      <a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1CRLxEDJ8Nrq0594N-qjYQyT7IhCiFVjLTYQfLIwdAoY/export?format=pdf">Договор оферты</a>
+      <a href="#top">Наверх</a>
+    </div>
+    <div class="wrap legal">
+      <div><p>ООО «Ветеринарная клиника „Мокрый Нос“»</p>
+        <p>УНП 591041810</p>
+        <p>230013, Беларусь, Гродно, пр-т Космонавтов, 100/111</p>
+        <button type="button" id="privacy">Настройки статистики</button>
+        <a id="counter" href="https://www.hitwebcounter.com" target="_blank" rel="noopener noreferrer" hidden></a>
+      </div>
+      <div><h3>Государственные ресурсы</h3>
+        <ul>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://mart.gov.by/">МАРТ · Защита прав потребителей</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://www.dvpn.gov.by/">Департамент ветеринарного и продовольственного надзора</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://pravo.by/">Национальный правовой интернет-портал</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://grodno.gov.by/">Гродненский горисполком</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://обращения.бел/">Электронные обращения в госорганы</a></li>
         </ul>
-    </nav>
-
-    <main>
-        <section id="about" class="section-block">
-            <h2>О нашей клинике</h2>
-            <p>Наша миссия — дать чуть больше, чем мы можем, и сделать всё возможное, чтобы спасти жизнь четвероногого друга.</p>
-            <p>&nbsp;</p>
-            <p>Мы не навязываем ненужные услуги и исследования. Единственным поводом провести какую-либо манипуляцию с вашим питомцем для нас является только медицинская необходимость.<br>
-                Наши врачи не остановились на получении высшего образования, а стажировались в лучших ветеринарных клиниках Беларуси и России и продолжают учиться: регулярно проходят курсы повышения квалификации и посещают конференции.</p>
-            <p>&nbsp;</p>
-            <p>Что отличает нас от других клиник?</p>
-            <p><br>
-                — Мы занимаемся диагностикой, выявляем причины болезни и вникаем в суть ради спасения как можно большего числа жизней животных.<br>
-                — В нашей клинике работает кардиолог — единственный в городе Гродно и по всей Гродненской области.<br>
-                — В лаборатории часть анализов выполняется на анализаторах, а часть исследует врач через микроскоп — с человеческим глазом не сравнится ни один автоматический анализатор.</p>
-            <p>&nbsp;</p>
-            <p>Любовь к животным, профессионализм врачей и современное оборудование помогает оказать комплексную помощь каждому хвостатому другу в день обращения, взять необходимые анализы для уточнения диагноза и назначить дальнейшее лечение.</p>
-        </section>
-
-        <section id="staff" class="section-block">
-            <h2>Наш персонал</h2>
-            <div class="employees-container">
-                <div class="employee-card">
-                    <img src="Томашевич-6-1024x1536.jpg"
-                         alt="Томашевич Анастасия Сергеевна — ветеринарный врач"
-                         class="employee-photo"
-                         loading="lazy"
-                         onclick="openModal(this)">
-                    <div class="employee-info">
-                        <h3>Томашевич Анастасия Сергеевна</h3>
-                        <p>Специализация: Терапия, Эндокринология, УЗИ диагностика, лаб. диагностика.</p>
-                    </div>
-                </div>
-
-                <div class="employee-card">
-                    <img src="Шимак-1-1-1024x1536.jpg"
-                         alt="Шимак Анастасия Валерьевна — ветеринарный врач-кардиолог"
-                         class="employee-photo"
-                         loading="lazy"
-                         onclick="openModal(this)">
-                    <div class="employee-info">
-                        <h3>Шимак Анастасия Валерьевна</h3>
-                        <p>Специализация: Кардиология, Терапия.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contacts" class="section-block">
-            <h2>Контакты</h2>
-            <div class="contacts-grid">
-                <div class="contact-item">
-                    <h3>📍 Адрес</h3>
-                    <p>пр-т Космонавтов 100/111, каб. 113<br>г. Гродно, Беларусь</p>
-                </div>
-                <div class="contact-item">
-                    <h3>📞 Телефон</h3>
-                    <p><a href="tel:+375339133911">+375 (33) 913-39-11</a></p>
-                </div>
-                <div class="contact-item">
-                    <h3>🕒 Часы работы</h3>
-                    <p>Пн–Сб: 12:00–21:00<br>Вс: 12:00–17:00</p>
-                </div>
-                <div class="contact-item">
-                    <h3>📷 Instagram</h3>
-                    <p><a href="https://www.instagram.com/mokryj.nos/" target="_blank" rel="noopener">@mokryj.nos</a></p>
-                </div>
-            </div>
-        </section>
-
-        <div class="map-container">
-            <iframe
-                src="https://yandex.by/map-widget/v1/-/CHFYv49B"
-                allowfullscreen="true"
-                class="yandex-map"
-                loading="lazy"
-                title="Карта расположения клиники"></iframe>
-        </div>
-    </main>
-
-    <footer>
-        <p>© Мокрый Нос</p>
-        <p>Телефон: <a href="tel:+375339133911" style="color: white;">+375 339 13-39-11</a></p>
-        <p>Адрес: пр-т Космонавтов 100/111, каб. 113, г. Гродно</p>
-        <p><a href="https://www.instagram.com/mokryj.nos/" target="_blank" rel="noopener" style="color: white;">Instagram</a></p>
-
-        <a href="https://www.hitwebcounter.com" target="_blank" rel="noopener">
-            <img src="https://hitwebcounter.com/counter/counter.php?page=19937566&style=0006&nbdigits=5&type=page&initCount=0"
-                 title="Counter Widget" alt="Счётчик посещений">
-        </a>
-    </footer>
-
-    <a href="#" class="back-to-top" aria-label="Наверх">↑</a>
-
-    <!-- Модальное окно: фото сотрудника -->
-    <div id="photoModal" class="modal">
-        <span class="close" aria-label="Закрыть" onclick="closeModal()">&times;</span>
-        <div class="modal-content">
-            <img class="modal-img" id="modalImage" src="" alt="Увеличенное фото">
-        </div>
+      </div>
     </div>
-
-    <!-- Модальное окно: прайс-лист -->
-    <div id="sheetModal" class="modal">
-        <span class="close" aria-label="Закрыть" onclick="closeSheetModal()">&times;</span>
-        <div class="modal-content">
-            <div class="sheet-wrapper">
-                <div id="sheetLoading">Загрузка…</div>
-                <iframe id="sheetIframe" title="Прайс-лист"></iframe>
-            </div>
-        </div>
+  </footer>
+  <dialog id="map-screen" aria-label="Карта проезда">
+    <button class="close" aria-label="Свернуть карту"><svg class="icon"><use href="#i-x"/></svg></button>
+  </dialog>
+  <dialog id="stats" aria-labelledby="stats-title">
+    <div class="modal-head"><h2 id="stats-title">Статистика сайта</h2><button class="close" aria-label="Закрыть"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="appointment-inner">
+      <p>С вашего разрешения Google Analytics и HitWebCounter будут получать данные о посещении страницы, в том числе IP-адрес и сведения о браузере. Google Analytics может сохранять файлы cookie.</p>
+      <p>Выбор хранится в этом браузере. Его можно изменить здесь в любой момент. Карта работает через Яндекс независимо от этого выбора.</p>
+      <div class="call"><button class="pill main-button" id="yes-stats">Разрешить</button><button class="pill soft-button" id="no-stats">Отключить</button></div>
+      <p id="stat-value" role="status"></p>
     </div>
+  </dialog>
 
-    <script>
-        /* ===== Фото-модалка ===== */
-        function openModal(img) {
-            const modalImg = document.getElementById('modalImage');
-            modalImg.src = img.src;
-            modalImg.alt = img.alt;
-            document.getElementById('photoModal').classList.add('active');
-        }
-        function closeModal() {
-            document.getElementById('photoModal').classList.remove('active');
-        }
-
-        /* ===== Модалка с прайсом ===== */
-        const BASE_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2DN5PCwXjhnlQdG5pW5LUk1v7jjo9RrHCwWxY8eJK0NpVNWunZqadt5PfRBjNzVUMeibkhomGCxfo/pubhtml?";
-
-        function openSheetModal(gid) {
-            const loading = document.getElementById('sheetLoading');
-            const iframe = document.getElementById('sheetIframe');
-            const modal = document.getElementById('sheetModal');
-            
-            // Показываем лоадер и модалку
-            loading.style.display = 'block';
-            modal.classList.add('active');
-            
-            // Загружаем iframe
-            iframe.onload = () => { 
-                loading.style.display = 'none'; 
-            };
-            iframe.src = `${BASE_SHEET_URL}gid=${gid}&single=true&widget=true&headers=false`;
-        }
-
-        function closeSheetModal() {
-            const modal = document.getElementById('sheetModal');
-            const iframe = document.getElementById('sheetIframe');
-            
-            // Скрываем модалку
-            modal.classList.remove('active');
-            
-            // Очищаем iframe с задержкой, чтобы не было белого поля
-            setTimeout(() => {
-                iframe.src = '';
-            }, 300); 
-        }
-
-        /* ===== Закрытие по Esc ===== */
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeModal();
-                closeSheetModal();
-            }
-        });
-
-        /* ===== Закрытие по клику вне контента ===== */
-        window.addEventListener('click', (e) => {
-            if (e.target.classList.contains('modal')) {
-                if(e.target.id === 'photoModal') closeModal();
-                if(e.target.id === 'sheetModal') closeSheetModal();
-            }
-        });
-
-        /* ===== Бургер-меню ===== */
-        const burger = document.querySelector('.burger');
-        const navEl = document.querySelector('nav');
-        
-        burger.addEventListener('click', () => {
-            const isOpen = navEl.classList.toggle('nav-open');
-            burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
-
-        /* ===== Мобильное выпадающее меню ===== */
-        document.querySelectorAll('.dropdown > a').forEach(link => {
-            link.addEventListener('click', (e) => {
-                if (window.innerWidth <= 768) {
-                    e.preventDefault(); 
-                    const parent = link.parentElement;
-                    
-                    // Закрываем другие открытые списки
-                    document.querySelectorAll('.dropdown').forEach(item => {
-                        if (item !== parent) item.classList.remove('open');
-                    });
-
-                    parent.classList.toggle('open');
-                }
-            });
-        });
-
-        /* ===== Автоматическое закрытие меню при выборе пункта ===== */
-        document.querySelectorAll('.nav-menu a').forEach(link => {
-            link.addEventListener('click', function() {
-                // Пропускаем клики по заголовкам выпадающих списков (Клиентам, Услуги)
-                const isDropdownToggle = this.parentElement.classList.contains('dropdown') && 
-                                         (this.getAttribute('href') === '#client' || this.getAttribute('href') === '#services');
-                
-                if (!isDropdownToggle) {
-                    // Если это обычная ссылка (О нас, Персонал, Контакты, Прайс), закрываем меню
-                    navEl.classList.remove('nav-open');
-                    burger.setAttribute('aria-expanded', 'false');
-                    
-                    // На всякий случай закрываем все выпадающие списки
-                    document.querySelectorAll('.dropdown').forEach(item => item.classList.remove('open'));
-                }
-            });
-        });
-
-        /* ===== Плавный скролл наверх ===== */
-        document.querySelector('.back-to-top').addEventListener('click', (e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    </script>
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YVR5JPQZ5W"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-YVR5JPQZ5W');
-    </script>
+  <dialog id="appointment" aria-labelledby="book-title">
+    <div class="modal-head"><h2 id="book-title">Запись на приём</h2><button class="close" aria-label="Закрыть"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="appointment-inner">
+      <p id="who"></p>
+      <p>Позвоните в клинику, чтобы согласовать время приёма. Расскажите, что беспокоит питомца и к какому врачу вы хотите попасть.</p>
+      <p class="hours"><svg class="icon"><use href="#i-clock"/></svg><span>Пн–Сб&nbsp;12:00–21:00 &nbsp;·&nbsp; Вс&nbsp;12:00–17:00</span></p>
+      <div class="call"><a class="pill main-button tel" href="tel:+375339133911"><svg class="icon"><use href="#i-phone"/></svg>+375 (33) 913-39-11</a>
+        <button class="copy" aria-label="Скопировать номер телефона" title="Скопировать номер"><svg class="icon"><use href="#i-align"/></svg></button></div>
+      <div id="copy-result" role="status"></div>
+    </div>
+  </dialog>
+  <dialog id="photo-dialog" aria-label="Фото врача">
+    <button class="close" aria-label="Закрыть"><svg class="icon"><use href="#i-x"/></svg></button>
+    <img alt="">
+  </dialog>
+  <dialog id="prices" aria-labelledby="list-title">
+    <div class="price-layout">
+      <div class="price-nav">
+        <div class="modal-head"><h2 id="list-title"></h2><button class="close" aria-label="Закрыть"><svg class="icon"><use href="#i-x"/></svg></button></div>
+        <div class="price-tools"><select aria-label="Выбрать раздел прайса" id="price-category" hidden><option value="">Все разделы</option></select>
+        <label class="search"><svg class="icon"><use href="#i-search"/></svg><input id="filter" type="search" placeholder="Найти в разделе" aria-label="Найти услугу в разделе" autocomplete="off"></label></div>
+      </div>
+      <section id="rows" tabindex="0" aria-label="Перечень услуг"></section>
+      <div class="price-footer">
+        <div><p id="price-status" role="status"></p><button type="button" id="open-tariffs" class="text-link">Прайс-лист клиники</button></div>
+        <a class="pill main-button" href="tel:+375339133911"><svg class="icon"><use href="#i-phone"/></svg>Позвонить</a>
+      </div>
+    </div>
+  </dialog>
+<script type="application/json" id="price-data" data-date="20.12.2026">{"49344951":[["Приемы, Консультации"],["(без стоимости дополнительных манипуляций и расходных материалов)"],["Наименование манипуляции","Стоимость, бел.руб"],["Первичный прием","49"],["Повторный прием","39"],["Первичный прием узкого специалиста (офтальмолог, кардиолог, эндокринолог, репродуктолог, ортопед)","59"],["Повторный прием узкого специалиста (офтальмолог, кардиолог, эндокринолог, репродуктолог, ортопед )","48"],["Консультация узкого специалиста (офтальмолог, кардиолог, эндокринолог, врача-лаборанта, ортопеда, репродуктолога, диетолога)","49"],["Консультация без животного","41"],["Вызов врача на дом (при наличии возможности), за 1 человека","80"],["Вызов врача в клинику","50"],["«Мне только спросить»","17"],["Оформление выписки из карты для подачи в суд, возмещение ущерба в страховом случае)","40"],["Выписка рецепта","3,2"],["Расшифровка анализов","25"],["Оформление документов ( направления рентген/ синлаб/ветюнион за исключением направления на титры АТ к  вирусу бешенства)","2"],["Оформление документов для исследования \"определение титра антител к  вирусу бешенства\"","25"],["Оформление документов для исследования \"гистологическое исследование в ветюнион\"","20"]],"176562154":[["Вакцинация"],["(наличие вакцин уточнять перед приемом)"],["Наименование манипуляции","Стоимость, бел.руб"],["Вакцинация Биокан DHPPi +LR","66"],["Вакцинация Nobivac DHPPI+RL (бешенство+комплекс)","81"],["Вакцинация Биофел PCHR","63"],["Вакцинация Биофел PCH","48"],["Вакцинация Биокан DHPPi +L","55"],["Вакцинация бешенство Nobivac Rabies","38"],["Вакцинация бешенство Рабазин","35"],["Вакцинация Мультифел-4 РФ","57"],["Вакцинация МУЛЬТИКАН-8 (с бешенством)","61"],["Вакцинация МУЛЬТИКАН-6","55"],["Вакцинация  Nobivac Lepto","21"],["Вакцинация кошки комплекс (Nobivac TricatTrio)","57"],["Вакцинация собаки комплекс (Nobivac DHPPi+L)","57"],["Вакцинация Леоминор (против лейкоза кошек) РФ","38"],["Вакцинация Nobivac KC (назальная вакцина)","отсутствует"],["Оформление ветеринарной книжки","2"]],"208984300":[["Хирургические манипуляции"],["1","Кастрации"],["в стоимость операции включены: предоперационный осмотр, анестезиологическое сопровождение, препараты, расхродные материалы, выведение из наркоза в услових стационара"],["1.1","Самцы"],["Наименование манипуляции","Стоимость, бел.руб"],["Кастрация кота (не крипторха)","110"],["Кастрация кобеля не крипторх до 5 кг","185"],["Кастрация кобеля не крипторх 5-10 кг","240"],["Кастрация кобеля не крипторх 10-20 кг","275"],["Кастрация кобеля не крипторх 20-30 кг","300"],["Кастрация кобеля не крипторх  30- 40 кг","330"],["Кастрация кобеля не крипторх 40-50 кг","350"],["Кастрация кобеля не крипторх 50-60 кг","400"],["Кастрация кобеля не крипторх 60-70 кг","470"],["1.2","Самки"],["в стоимость операции включены: предоперационный осмотр, анестезиологическое сопровождение, препараты, расхродные материалы, выведение из наркоза в услових стационара"],["Наименование манипуляции","Стоимость, бел.руб"],["Кастрация (овариогистероэктомия) кошки","195"],["Овариогистероэктомия суки до 5 кг","270"],["овариогистероэктомия суки 5-10 кг","293"],["Овариогистерэктомия суки 10-20 кг","375"],["Овариогистерэктомия суки 20-30 кг","410"],["Овариогистерэктомия суки 30-40 кг","460"],["Овариогистерэктомия суки 40 -50 кг","580"],["Овариогистерэктомия суки 50 -60 кг","660"],["1.3","Кесарево сечение"],["стоимость операции указана БЕЗ анестезиологического сопровождения, препаратов и расхродных материалов"],["* стоимость расчитывается в зависимости от веса, количества плодов (и их реанимации), необходимости сохранения репродуктивной функции"],["Наименование манипуляции","Стоимость, бел.руб"],["Кесарево сечение кошки","300-500*"],["Кесарево сечение собаки","400-1000*"],["2","Абдоминальная хирургия"],["стоимость операции указана БЕЗ учета стоимости анестезиологического сопровождения, препаратов, расхродных материалов"],["проводятся по записи или в экстренном порядке (при наличи врача и наличии возможности)"],["*стоимость зависит от сложности манипуляции, состояния пациента, веса животного, определяется после окончания операции"],["Наименование манипуляции","Стоимость, бел.руб"],["Кастрация кота крипторха (подкожное)","120-300*"],["Кастрация кота крипторха (брюшное)","120-300*"],["Кастрация кобеля крипторха подкожное до 5 кг","170"],["Кастрация кобеля крипторха подкожное 5-10 кг","180"],["Кастрация кобеля крипторха подкожное 10-20 кг","220"],["Кастрация кобеля крипторха подкожное 20-30 кг","250"],["Кастрация кобеля крипторха подкожное 30- 40 кг","290"],["Кастрация кобеля крипторха подкожное более 50 кг","360"],["Кастрация кобеля крипторха брюшное до 5 кг","250"],["Кастрация кобеля крипторха брюшное 5-10-кг","350"],["Кастрация кобеля крипторха  брюшное 10-20 кг","450"],["Кастрация кобеля крипторха брюшное  20-30 кг","500"],["Кастрация кобеля крипторха брюшное 30- 40 кг","550"],["Кастрация кобеля крипторха  брюшное более 50","650"],["Удаление пиометры кошки","250-400*"],["Удаление пиометры собаки","300-800*"],["Гастротомия","150"],["Грыжесечение (паховая\\промежностная)","200-400*"],["Грыжесечение (пупочная)","150-240*"],["Грыжесечение (травматическая)","300-600*"],["Диагностическая лапаротомия","100-350*"],["Извлечение инородного тела из желудка","200"],["Извлечение инородного тела из кишечника","200"],["Извлечение инородных тел из шейного отдела пищевода","250"],["Вправление прямой кишки","150"],["Оперативное лечение диафрагмальной грыжи","400-600*"],["Нефроэктомия","350-550*"],["Резекция части кишечника","300-600*"],["Спленэктомия","400-1000*"],["Удаление сиалоцеле","500-600*"],["Уретростомия","300-600*"],["Цистотомия","300-1000*"],["Эзофагостомия","150-200*"],["Энтеротомия","200-300"],["3","Пластические операции"],["стоимость операции указана БЕЗ учета стоимости анестезиологического сопровождения, препаратов, расхродных материалов"],["*стоимость зависит от сложности манипуляции, веса животного, определяется после окончания операции"],["Наименование манипуляции","Стоимость, бел.руб"],["Пластика неба","350-500*"],["Пластика мочки носа","250-400*"],["Реконструктивная хирургия мягких тканей","100-1000*"],["Купирование хвоста возраст до 5 дней","30"],["Купирование хвоста возраст дней 5-месяц","60"],["Купирование хвоста возраст более 1 месяца","150-350*"],["Удаление когтя по медицинским показаниям","50"],["Удаление пятого пальца в возрасте до 5 дн","20"],["Удаление пятого пальца возсраст 5 дн-1 мес","40"],["Удаление пятого пальца возраст более 1 месяца","50-150*"],["4","Раны и перевязки"],["стоимость операции указана БЕЗ учета стоимости анестезиологического сопровождения, препаратов, расхродных материалов"],["*стоимость зависит от сложности манипуляции, веса животного, определяется после окончания манипуляции"],["Наименование манипуляции","Стоимость, бел.руб"],["Наложение повязки/перевязка раны","15"],["Наложение швов","5-30*"],["Хирургическая обработка раны","50-150"],["Обработка раны","20-75*"],["Обработка шва","10-20*"],["Постановка раневого дренажа 1 категория сложности*","9"],["Постановка раневого дренажа 2 категория сложности*","22"],["Снятие швов","10-30*"],["Промывание дренажа","15"],["Постановка плеврального одного дренажа 1 категория сложности","80"],["Постановка плеврального одного дренажа 2 категория сложности","120"],["5","Ортопедия"],["стоимость операции указана БЕЗ учета стоимости анестезиологического сопровождения, препаратов, расхродных материалов"],["*стоимость зависит от сложности манипуляции, веса животного, определяется после окончания операции"],["Наименование манипуляции","Стоимость, бел.руб"],["Ампутация конечности","200-800*"],["Реконструктивная хирургия","150-3000*"],["Резекция шейки и головки бедренной кости","300-500*"],["Наложение лонгеты\\временной шины","50-100*"],["Исправление вывиха коленной чашечки","600-800*"],["Вправление вывиха сустава","60-240*"],["Сертификат на пателлу","100"],["6","Удаление новообразований"],["стоимость операции указана БЕЗ учета стоимости анестезиологического сопровождения, препаратов, расхродных материалов"],["стоимость операции по удалению новообразований без учета стоимости реконструктивной хиругии и гистологического исследования"],["*стоимость зависит от сложности манипуляции, веса животного, определяется после окончания операции"],["Наименование манипуляции","Стоимость, бел.руб"],["Удаление новообразования более 3 см","100-500*"],["Удаление новообразования до 1 см","60"],["Удаление новообразования до 3 см","100"],["Мастэктомия (односторонняя/унилатеральная кошки)","400-600*"],["Мастэктомия (односторонняя/унилатеральная собаки)","400-2000*"],["Стоматология"],["стоимость операции указана БЕЗ учета стоимости анестезиологического сопровождения, препаратов, расхродных материалов:"],["Наименование манипуляции","Стоимость, бел.руб"],["Осмотр ротовой полости под седацией","52"],["ОДИНОЧНОЕ УДАЛЕНИЕ ЗУБА:"],["Удаление молочного клыка  (один зуб)","30"],["Удаление молочного резца (один зуб)","20"],["Удаление подвижного зуба без анестезии","15"],["Удаление резца","20"],["Удаление премоляра/моляра","40"],["Удаление  клыка","60"],["ГРУППОВОЕ УДАЛЕНИЕ ЗУБОВ:"],["Простое 2-5 зубов (без распила) пациент до 10 кг","75"],["Простое 2-5 зубов (без распила) пациент более 10 кг","100"],["Сложное 2-5 зубов ( с распилом) пациет до 10 кг","120"],["Сложное 2-5 зубов ( с распилом) пациет более 10 кг","170"],["Тотальное удаление зубов пациент до 10 кг","350"],["Тотальное удаление зубов пациент более  10 кг","400"],["Наложение швов в области удаленного зуба","7"],["Пластика десны при удалении клыков 1 категория (при удалении одного зуба)","20"],["Пластика десны при удалении клыков 2 категория (при удалении одного зуба)","40"],["Пластика десны при удалении клыков 3 категория (при удалении одного зуба)","100"],["Шинирование клыков","100"],["Эстетическая реставрация одного зуба","80"],["Эндодонтическое лечение однокорневого зуба","150"],["Ультразвуковая чистка одного зуба (без полировки)","4"],["Полировка эмали зубов","40"],["Пломбировка зуба","30"],["8","Офтальмология"],["стоимость операции указана БЕЗ учета стоимости анестезиологического сопровождения, препаратов, расхродных материалов"],["стоимость операции по удалению новообразований без учета стоимости реконструктивной хиругии и гистологического исследования"],["*стоимость зависит от сложности манипуляции, веса животного, определяется после окончания операции"],["Наименование манипуляции","Стоимость, бел.руб"],["Хирургическое лечение инверсии хряща 3-го века, 1 глаз","100"],["Хирургическое лечение карункулярного дермоида, 1 глаз","150-300*"],["Вправление глазного яблока, 1 глаз","140-240*"],["Активация слезной точки при атрезии, 1 точка","50"],["Временная блефарорафия, 1 глаз","80"],["Интраокулярное протезирование глазного яблока, 1 глаз","200-400*"],["Исправление пролапса железы 3го века, 1 глаз","140-180*"],["Конъюнктивальная пластика роговицы, 1 глаз","150-300*"],["Медиальная кантопластика, 1 глаз","200-300*"],["Наложение тарзорафии, 1 глаз","100"],["Обработка глаз, 1 глаз","7"],["Окраска роговицы лиссамином зеленным","10"],["Окраска роговицы флюоресцином","10"],["Пластика век, 1 веко","180-240*"],["Пластика роговицы конъюнктивальным лоскутом","50-100*"],["Поверхностная кератэктомия, 1 глаз","200"],["Удаление лимбального дермоида, 1 шт","200"],["Субконъюнктивальная инъекция","10"],["Тест Джонса","20"],["Тест Ширмера","20"],["Тест с флюоресцином","20"],["Удаление аденомы 3-го века","150-300*"],["Удаление дермоида роговицы, включая анестезиологическое сопровождение","150-200*"],["Удаление инородного тела с конъюнктивы","30"],["Удаление инородного тела с поверхности роговицы","50-70*"],["Удаление новообразования век","150-400*"],["Удаление эктопической ресницы","60-70*"],["Экзентерация глазного яблока","180-240*"],["Удаление слезной железы","110"],["Офтальмоскопия","15"],["Измерение ВГД","20"],["Осмотр глазного дна","20"],["Промывание одного слезного канала","25"],["Снятие швов с роговицы","40"],["9","Анестезия"],["без учета препаратов и расходных материалов"],["*стоимость зависит от сложности манипуляции, веса животного, определяется после окончания операции"],["Наименование манипуляции","Стоимость, бел.руб"],["Анестезия 1 категория","38"],["Анестезия 2 категория","55"],["Анестезия 3 категория","90"],["Анестезия 4 категория","150"],["Эпидуральная анестезия","30"],["Инфильтрационная анестезия","15"],["QL-блок под контролем УЗИ","100"],["Вентиляция мешком Амбу, 1 час","35"],["Вентиляция мешком Амбу, 1 час  (при вентиляции более 1 часа)","30"]],"295994884":[["Лабораторные услуги"],["(без учета стоимости отбора проб , расходных материалов и оформления сопроводиельных документов)"],["Наименование манипуляции","Стоимость, бел.руб"],["Анализ выпотной жидкости","38"],["Анализ кала (простейшие/яйца глистов) первичное исследование","25"],["Анализ кала повторное исследование","17"],["Биохимический анализ скрининг 13 показателей (общий белок, альбумин, глюкоза, билирубин, АСТ, АЛТ, ЩФ, ГГТ, Мочевина, Креатинин, Кальций общий, Калий, Фосфор)","43"],["Отдельный биохимический показатель","3"],["Измерение гематокрита (PCV)","5"],["Измерение кальция ионизированного","6"],["Клинический анализ крови (с мануальным подсчетом лейкоцитарной формулы +\n исследование на дирофиляриоз + исследование на бабезиоз)","29"],["Клинический анализ мочи (тест полоска, определение плотности рефрактометром,\n микроскопия осадка, количественное определение белка и креатинина, выведение коэффициента для оценки протеинурии)","30"],["Исследование мочи тест полоской","5"],["Опредение плотности мочи рефрактометром","3,5"],["Микроскопия осадка мочи","13"],["Измерение соотношения белок\\креатинин в моче","7"],["Консультация врача-лаборанта","25"],["Лаб. Измерение кортизола Vcheck","47"],["Лаб. Измерение Т4 общего Vcheck","47"],["Лаб. Измерение cТТГ Vcheck","51"],["Лаб. Измерение прогестерона Vcheck","42"],["Лаб. Измерение SDMA Vcheck","60"],["Микроскопия влагалищных мазков для определения сроков овуляции","20"],["Микроскопия с окрашиванием","20"],["СЛ Определение ДНК Mycoplasma spp., Ureaplasma spp. методом RT-PCR","55"],["СЛ Определение ДНК парвовирусов (Camivore protoparvovirus 1) методом RT-PCR","45"],["СЛ Определение количества ретикулоцитов","19"],["СЛ Отдельное измерение электролитов (натрий, калий, хлор, без учета стоимости пробирки)","15"],["СЛ ионизированный кальций","15"],["Подсчет тромбоцитов","7"],["Показатели белой крови (количество лейкоцитов + лейкоформула) мануальный подсчет","17"],["Показатели красной крови: ( гематокрит+гемоглобин+эритроциты)","11"],["СЛ Посев мочи (Определение степени бактериурии с определением АБ-чувствительности с учетом пробирки) мед. лаборатория","110"],["СЛ ПЦР ДНК Мультипрайм (FiV+FeLV)","60"],["СЛ ПЦР РНК/ДНК возбудителей инфекций передающихся иксодовыми клещами (TBEV, Borellia burgdorferi sl, Anaplasma phagocytophillum, Erlichia chaffeenses/ Erlichia mu","60"],["СЛ ПЦР ДНК Chlamidia spp. методом RT-PCR","50"],["СЛ ПЦР ДНК Hemotropic Myoplasmas методом RT-PCR","65"],["СЛ ПЦР ДНК Toxoplasma gondi методом RT-PCR","45"],["СЛ ПЦР ДНК аденовируса (Canin adenovirus1,2) методом RT- PCR","45"],["СЛ ПЦР ДНК вируса герпеса кошек I типа (Felid herpesvirus 1) методом RT- PCR","45"],["СЛ ПЦР ДНК вируса герпеса собак I типа (Canine herpesvirus 1) методом RT-PCR","45"],["СЛ ПЦР РНК калицивируса кошек (Feline calicivirus) методом RT-PCR","45"],["СЛ ПЦР РНК коронавирусов кошек и собак (Feline Coronavirus/Canin Coronavirus) методом RT-PCR","50"],["СЛ ПЦР РНК чумы плотоядных (Canin Distempter virus) методом RT-PCR","50"],["СЛ ПЦР парвовирус  методом RT-PCR","45"],["Спермограмма","35"],["Центрифугирование","2"],["Перекрестная проба (определение совместимости крови)","20"],["Измерение глюкозы глюкометром (экспресс метод)","5"],["Экспресс тест FIV","35"],["Экспресс тест FeLv","35"],["Экспресс тест FIV + FeLv","50"],["Экспресс тест HeartWorm (дирофиляриоз сердечная форма)","40"],["Центрифугирование (при необходимости отдельной манипуляции)","2"],["Микроскопия материала с кожи без окраски","15"],["Трихограмма","15"],["Исследование крови на лептоспироз методом РМА","35"],["Тест Кнотта на дирофиляриоз","25"],["Исследования ВетЮнион"],["ВЮ - SDMA СДМА (Симметричный диметиларгигин) AN46SDMA","132"],["ВЮ - Антимюллеров гормон (AN1144AM)","68"],["ВЮ - Гиперурикозурия (Hyperuricosuria, HUU). Породы: все (AN7014HUU)","199"],["ВЮ - Гипомиелинизация ЦНС, Синдром трясущихся щенков веймаранеров (HYM (SPS)) Породы: Веймаранер (AN7203SPS)","210"],["ВЮ - Дегенеративная миелопатия. Экзон 1 (Degenerative Myelopathy, DM Ex1). Породы: Бернский зенненхунд (AN7095DM)","215"],["ВЮ - Дегенеративная миелопатия. Экзон 2 (Degenerative Myelopathy, DM Ex2). Породы: все. (AN7016DM)","215"],["ВЮ - Дирофиляриоз (Dirofilaria immitis + D. repens) (ПЦР) (AN309КР)","51"],["ВЮ - Дополнительное окрашивание гистосреза (изготовление стекла из блока + окрашивание) (ANДОКР)","95"],["ВЮ - Исследование на уровень кобаламина (цианокобаламина, витамина В12) (AN117V12)","62"],["ВЮ - Кальций ионизированный (AN165CA2)","18"],["ВЮ - Малая/Большая дексаметазоновая проба (AN57ДМП)","136"],["ВЮ - Нейрональный цероидный липофусциноз 4A типа (NCL IVA) Амбулли, Амстафф, Ам. питбуль (AN7024NCL)","215"],["ВЮ - Посев отделяемого верхних дыхательных путей на микрофлору с определением чувствительности к антимикробным препаратам (основной перечень антибиотиков) AN46","110"],["ВЮ - Т4 общий (тироксин) AN54T4","42"],["ВЮ - ТТГ собак (тиреотропный гормон) AN56TSH","42"],["ВЮ - Цитологическое исследование (пунктаты, биоптаты, кроме костного мозга) AN505ГИЭ","86"],["ВЮ - Чувствительность к медикаментам (Multi-Drug Resistance 1, MDR 1) AN7052MDR1","199"],["ВЮ - AN96ОБС - Кавалер кинг чарльз спаниель. Синдром эпизодического падения (EFS), Синдром сухого глаза и курчавошерстности (CKCID)","355"],["ВЮ - SAA Сывороточный амилоид А кошки (AN45SAA)","105"],["ВЮ - Альдостерон (AN205ALD)","75"],["ВЮ - Бабезиоз (пироплазмоз) (Babesia spp.) (ПЦР) кровь AN303КР","35"],["ВЮ - Витамин В9 (AN118FOL)","58"],["ВЮ - Гемоплазма (Mycoplasma haemofelis) кол AN393 КР","87"],["ВЮ - Гемотропные микоплазмы (Mycoplasma haemofelis, Candidatus Mycoplasma haemominutum, Candidatus Mycoplasma turicensis) AN32ОБС","87"],["ВЮ - Гипертрофическая кардиомиопатия рэгдоллов (HCM) Породы: Рэгдолл - AN7064HCMP","140"],["ВЮ - Гистологическое заключение патолога (приготовление препарата до 6 блоков, до 6 стекол + описательная часть (AN519)","251"],["ВЮ - Гистологическое исследование кожи (приготовление препарата до 6 блоков, до 6 стекол + описательная часть) (AN523)","251"],["ВЮ - Дигоксин (плазма - AN300DIG, моча - AN342DIGPU)","253"],["ВЮ - Дополнительная проба (жеребенок, второй предполагаемый отец или дополнительная предполагаемая мать) AN7271RGDP","285"],["ВЮ - Дубликат сертификата (AN239DS)","101"],["ВЮ - Желчные кислоты (две пробы) (AN38AC)","60"],["ВЮ - Заключение о типе выпота (транссудаты и экссудаты (биохимия + цитолог. иссл. осадка, клеточный сост., включая описание атипичных/опухолевых клеток (AN501)","130"],["ВЮ - Инсулин (AN172INS)","60"],["ВЮ - Исследование желчного камня, ИК-спектрометрия (AN1266КФ)","175"],["ВЮ - Исследование на дерматомикозы, посев (AN401ПДЕ)","70"],["ВЮ - Исследование на дирофиляриоз, анаплазмоз, боррелиоз, эрлихиоз (SNAP 4D) (AN200SN)","220"],["ВЮ - Исследование уролитов , ИК-спектрометрия (AN1265ИУ)","169"],["ВЮ - Кортизол (AN65COR)","45"],["ВЮ - Леветирацетам (AN1271LEV)","252"],["ВЮ - Липаза панкреатическая (кошки) (AN20FPLI)","155"],["ВЮ - Магний (AN40MG)","8"],["ВЮ - Макротромбоцитопения (MTC) Породы: Кавалер кинг чарльз спаниель AN7137MTS","190"],["ВЮ - Мышечная дистрофия кавалер кинг чарльз спаниэлей (Duchenne Muscular Dystrophy Cavalier King Charles Spaniels, DMD-CKCS) Породы: Кавалер кинг чарльз спание","215"],["ВЮ - Общий анализ мочи (с микроскопией осадка) - AN116","27"],["ВЮ - Определение группы крови кошки (AN93CAT), экспресс-тест","170"],["ВЮ - Определение кетонов в крови тест-полоской (AN18KET)","15"],["ВЮ - Определение скрытой крови в кале (AN240СКР)","20"],["ВЮ - Определение титра антител к бешенству (сертификат) ( AN239RAB)","585"],["ВЮ - Определение титра антител к бешенству CITO (сертификат) (AN239RABCT)","1145"],["ВЮ - Паразитологическое исследование фекалий (нативный препарат, флотация) - AN159","35"],["ВЮ - Паратиреоидный гормон (ПТГ) (AN102PTH)","97"],["ВЮ - Посев мочи на микрофлору с определением чувствительности к антимикробным препаратам (дополнительный перечень антибиотиков) (AN441-Р)","117"],["ВЮ - Посев мочи на микрофлору с определением чувствительности к антимикробным препаратам (основной перечень антибиотиков) (AN441-А)","82"],["ВЮ - Посев пункционной или аспирационной жидкости на микрофлору с определением чувствительности к антимикробным препаратам (дополнительный перечень антибиотик","150"],["ВЮ - Посев пункционной или аспирационной жидкости на микрофлору с определением чувствительности к антимикробным препаратам (основаной перечень антиб.","90"],["ВЮ - Посев раневого отделяемого/нестерильного биоматериала на микрофлору с определением чувствительности к антимикробным препаратам (дополнительный перечень ант","150"],["ВЮ - Прогрессирующая атрофия сетчатки (Progressive Retinal Atrophy, PRA-prcd (Progressive Rod-Cone Degeneration)) AN7039PRAP","215"],["ВЮ - ПЦР Вирус лейкемии (FeLV, количественное обнаружение вирусной РНК) (AN3052КР)","80"],["ВЮ - ПЦР Коронавирусная инфекция кошек ВЫПОТ (Feline coronavirus) AN330ЛИК","57"],["ВЮ - ПЦР Кровепаразитарный расширенный профиль (анаплазма (Anaplasma phagocytophilum и Anaplasma platys, дифференциальная диагностика)), бабезия (Babesia spp.)","300"],["ВЮ - ПЦР Лептоспироз (Leptospira spp.) (моча AN312МОЧ / биптат ткани AN312БТК / кровь AN312КР )","110"],["ВЮ - ПЦР Респираторный большой профиль (Аденовирус 2 типа (CAV 2), бордетелла (Bordetella bronchiseptica), герпесвирус собак (CHV 1), парагрипп собак (СPiV), м","300"],["ВЮ - Рениновая активность, PRA (AN225PRA)","72"],["ВЮ - Ретикулоцититы (AN150CAT/AN150DOG)","31"],["ВЮ - С-реактивный белок (собаки)","104"],["ВЮ - Соотношение кортизол/креатинин в моче (AN65110)","45"],["ВЮ - Токсоплазма (Toxoplasma gondii) AN321","45"],["ВЮ - Тропонин I (AN157TPI)","85"],["ВЮ - Установление родства 2 животных (жеребенок + предполагаемый отец, мать бесплатно) AN7270RG","560"],["ВЮ - Фенобарбитал (AN88PHE)","203"],["ВЮ - Хламидиоз из конъюнктивы глаз","40"],["ВЮ - Циклоспорин (AN274CYC)","112"],["ВЮ - Электролиты: Калий, натрий, хлор (AN39ISE)","17"],["ВЮ - Эстрадиол (AN62E2)","48"],["ВЮ- Гистологическое заключение патолога (приготовление препарата до 2 блоков, до 2 стекол + описательная часть) (AN511)","155"],["ВЮ- Посев раневого отделяемого/нестерильного биоматериала на микрофлору с определением чувствительности к антимикробным препаратам (основной перечень антибиоти","105"],["ВЮ - Цитологическое исследование мочи AN501УРО","75"],["ВЮ - Гистологическое заключение патолога (приготовление препарата (костные фрагменты) до 2 блоков, до 2 стекол + описательная часть) (AN502)","155"],["ВЮ - Мальабсорбция кишечного кобаламина, синдром Имерслунд-Гресбека биглей (IGS B, ICM B) AN7139IGSB","197"]],"955354986":[["Функциональные исследования"],["Наименование манипуляции","Стоимость, бел.руб"],["УЗИ 1 органа/FAST УЗИ с выдачей заключения","38"],["УЗИ 1 органа/FAST УЗИ без выдачи заключения","33"],["УЗИ системы органов без выдачи заключения","42"],["УЗИ системы органов с выдачей заключения","49"],["УЗИ обзорное брюшной полости с выдачей заключения","58"],["УЗИ сердца скрининг","60"],["УЗИ сердца полное","72"],["УЗИ беременности","38"],["ЭКГ без заключения","25"],["ЭКГ с заключением","35"],["Исследование лампой вуда","25"],["Отоскопия","10"],["Тонометрия","17"],["Узи глаза","39"],["Узи грудной полости","49"]],"1107451888":[["Терапевтические манипуляции"],["(без стоимости препатаров и расходных материалов)"],["Наименование манипуляции","Стоимость, бел.руб"],["Внутримышечная\\подкожная инъекция","4"],["Внутривенно в катетер","8"],["Внутривенно через иглу","8"],["Дача препарата внутрь","6"],["Введение препатара ректально","8"],["Постановка капельницы до 3х часов","60"],["Постановка капельницы свыше 3х часов, за каждый последующий час","13"],["Постановка капельницы подкожно","18"],["Постановка внутривенного катетера","20"],["Взятие крови внутривенное","19"],["Взятие крови из яремной  вены","23"],["Взятие капиллярной крови из ушной раковины","6"],["Взятие материала с кожи\\ушной раковины\\слизистой оболочки на 1 стекло","6"],["Вязтие крови у донора (кошка)","90"],["Вязтие крови у донора (собака)","80"],["Вызов врача в клинику (при наличии возможности)","50"],["Вызов врача на дом (при наличии возможности)","80"],["Переливание крови (без учета взятия крови у донора, перекрестной пробы и расходных материалов)","90"],["Извлечение клеща, 1 шт","6"],["Катетеризация мочевого пузыря у кота","39"],["Катереризация мочевого пузыря у кота осложненная","55"],["Катетеризация мочевого пузыря у суки","41"],["Катетеризация мочевого пузыря у кобеля","37"],["Катетеризация мочевого пузыря у кобеля осложненная","46"],["Промывание дистальной части уретры у кота","11"],["Постановка носопищеводного зонда","3"],["Принудительное кормление","9"],["Родовспоможение, 1 час","86"],["Реанимация 1 плода","28"],["Реанимация, 1 час","55"],["Промывание желудка","85"],["Клизма","55"],["Микроклизма (смыв из прямой кишки)","21"],["Оксигенотерапия, 1 час","20"],["Оксигенотерапия свыше 1 часа, за каждый последующий","8"],["Фиксация агрессивного животного (одним сотрудником)","15"],["Фиксация не агрессивного животного (одним сотрудником)","8"],["Мануальное извлечение каловых масс из кишечника","33"],["Послеоперационное наблюдение за пациентом, 1 час ( в зависимости от тяжести пациента)","22-55"],["Гигиенические манипуляции"],["(без стоимости препатаров и расходных материалов)"],["Наименование манипуляции","Стоимость, бел.руб"],["Стрижка когтей","22"],["Стрижка когтей у агрессивного животного","30"],["Гигиеническая стрижка 1 категории","49"],["Гигиеническая стрижка 2 категории","65"],["Санация наружного слухового прохода 1 категории","19"],["Санация наружного слухового прохода 2 категории","30"],["Санация препуциального мешка","18"],["Санация параанальных синусов","20"],["Обработка ротовой полости","7"],["Обработка глаз","7"],["Обработка раны 1 категории","22"],["Обработка раны 2 категории","49"],["Обработка раны 3 категории","90"],["Обработка от эктопаразитов","6"],["Обработка шва","5"],["Центезы и аспирации"],["(без стоимости препатаров, расходных материалов и УЗИ)"],["Наименование манипуляции","Стоимость, бел.руб"],["Цистоцентез (взятие анализа\\отведение мочи из мочевого путем прокола)","25"],["Аспирация жидкости из брюшной полости до 100 мл","27"],["Аспирация жидкости из брюшной полости 100-1000 мл","50"],["Аспирация жидкости из грудной полости до 100 мл","47"],["Аспирация жидкости из грудной полости 100-500 мл","55"],["Аспирация жидкости из грудной полости 500-1000 мл","70"],["Аспирация жидкости из брюшной /грудной полости 1-2 л","80"],["Аспирация жидкости из брюшной/грудной  полости 2-3 л","115"],["Вскратие абсцесса/отогематомы/кисты/гематомы","26"],["Отбор цитологического материала из  образования в грудной полости (ТИБ/ТИАБ)","30"],["Отбор цитологического материала из  образования в брюшной полости (ТИБ/ТИАБ)","20"],["Перикардиоцентез","50"],["Эвтаназия"],["Наименование манипуляции","Стоимость, бел.руб"],["Эвтаназия собаки\\кошки до 5 кг","75"],["Эвтаназия собаки\\кошки 5-10 кг","95"],["Эвтаназия собаки\\кошки 10-20 кг","110"],["Эвтаназия собаки 20-40","130"],["Эвтаназия собаки 40-60 кг","200"],["Эвтаназия собаки 60-80 кг","300"]]}</script>
 </body>
 </html>
