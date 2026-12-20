@@ -39,7 +39,7 @@ function clean(s){
     .replaceAll('расхродн','расходн').replaceAll('препатар','препарат').replaceAll('расчитыва','рассчитыва')
     .replaceAll('услових','условиях').replace('сопроводиельных','сопроводительных')
     .replace('наличи врача','наличии врача').replace('хиругии','хирургии')
-    .replace('Вскратие','Вскрытие').replace('Катереризация','Катетеризация')
+    .replaceAll('пациет ','пациент ').replace('Вскратие','Вскрытие').replace('Катереризация','Катетеризация')
     .replace(/прием/gi,m=>m.replace('е','ё'))
     .replace('Приёмы, Консультации','Приёмы и консультации').replace(/Узи /g,'УЗИ ')
     .replace('УЗИ сердца скрининг','Скрининговое УЗИ сердца').replace('УЗИ сердца полное','Полное УЗИ сердца')
@@ -84,3 +84,17 @@ function groupPrices(data){
 }
 
 if(typeof module!=='undefined')module.exports={parseCSV,groupPrices,normalize,keywords};
+
+// Shared by the static publisher and the live price refresh.
+function topicGroups(groups,topic){
+  if(!topic)return groups;
+  const include={
+    kardiolog:(g,n)=>/кардиолог|узи сердца|^экг /.test(n),
+    sterilizaciya:(g,n)=>g.startsWith('кастрац')||/^кастрация (кота|кобеля)|^оварио/.test(n),
+    stomatolog:g=>g.startsWith('стоматолог'),
+    oftalmolog:(g,n)=>g.startsWith('офтальмолог')||/офтальмолог|узи глаза/.test(n),
+    ortoped:(g,n)=>g.startsWith('ортопед')||n.includes('ортопед')
+  }[topic];
+  return groups.map(g=>({...g,items:g.items.filter(row=>include(normalize(g.title),normalize(row.name)))})).filter(g=>g.items.length);
+}
+if(typeof module!=='undefined')module.exports.topicGroups=topicGroups;

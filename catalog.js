@@ -4,7 +4,7 @@ fields.hidden=false;
 fields.querySelector('button').onclick=()=>window.print();
 const normalizeText=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]+/g,' ').trim();
 fields.querySelector('input').addEventListener('input',event=>{
-  const words=normalizeText(event.target.value).replace(/привив[а-я]*/g,'вакцинац').split(' ');
+  const words=keywords(event.target.value);
   for(const block of document.querySelectorAll('article')){
     for(const group of block.querySelectorAll('.price-group')){
       const title=block.querySelector('h2').textContent+' '+group.querySelector('h3').textContent+' ';
@@ -27,8 +27,8 @@ async function reprice(article){
     const url='https://docs.google.com/spreadsheets/d/1zjM52OG5uKWlBHX7Jii0S6R7vWiUf4iet5nFj8vKWqo/export?format=csv&gid='+article.dataset.gid;
     const r=await fetch(url,{referrerPolicy:'no-referrer',credentials:'omit',signal:c.signal});
     if(!r.ok)throw Error('Price source unavailable');
-    const groups=groupPrices(parseCSV(await r.text()));
-    if(groups.reduce((sum,g)=>sum+g.items.length,0)<3)throw Error('Incomplete file');
+    const groups=topicGroups(groupPrices(parseCSV(await r.text())),article.dataset.topic);
+    if(groups.reduce((sum,g)=>sum+g.items.length,0)<(article.dataset.topic?1:3))throw Error('Incomplete file');
     const el=(tag,text,cls='')=>{
       const node=document.createElement(tag);node.textContent=text;node.className=cls;return node;
     };

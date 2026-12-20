@@ -565,3 +565,18 @@ html[data-vision=gold]{--fg:#ffe45c}
 .helpers[data-speaker="kitten"] .kitten .tip-count,.helpers[data-speaker="puppy"] .puppy .tip-count{background:#fff0ac}
 [data-vision] .friend .tip-count{background:transparent!important;border:1px solid;padding:0 .15em}
 [data-vision] .friend{min-width:3.2rem}
+
+/* Specialties and service pages */
+.directions,.crumbs{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;align-items:baseline;margin-top:1.3rem;font-size:.95rem}
+.directions a,.crumbs a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;text-decoration-color:#8ca79b;padding:.38em 0;font-weight:650}
+.directions a:hover,.crumbs a:hover{text-decoration-color:currentColor}
+.crumbs{gap:.5em;color:var(--muted)}
+.catalog .crumbs+h1{margin-top:1.5rem}
+.catalog .service-intro{font-size:1.16rem;max-width:65ch;color:var(--ink);line-height:1.58}
+.catalog .specialists{border-left:3px solid var(--sun);padding-left:1rem;margin:1.25rem 0}
+.visit{display:flex;align-items:center;gap:1rem 1.6rem;flex-wrap:wrap;margin:1.6rem 0;padding:1.25rem 0;border-block:1px solid var(--line)}
+.visit div{max-width:100%;font-size:.96rem}
+.visit .pill{white-space:normal;text-align:center}
+.catalog-links:empty{display:none}
+[data-vision] :is(.directions,.crumbs,.visit div){font-size:1rem;overflow-wrap:anywhere}
+@media print{.visit,.directions,.crumbs{display:none}}
