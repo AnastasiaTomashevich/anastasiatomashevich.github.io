@@ -180,9 +180,9 @@ def catalog(table,date):
 <title>{title}{' — цены' if key else ''} | Мокрый Нос</title>
 <meta name="description" content="{title}. Прайс клиники «Мокрый Нос», проспект Космонавтов, 100/111, кабинет 113. Запись по телефону +375 33 913-39-11.">
 <link rel="canonical" href="{HOST+here}"><link rel="icon" href="{root}assets/paw.svg">
-<link rel="stylesheet" href="{root}site.css?v=5"><script type="application/ld+json">{micro}</script>
-<script defer src="{root}price-core.js?v=5"></script><script defer src="{root}catalog.js?v=6"></script></head>
-<body class="catalog"><header><a class="brand" href="{root}index.html"><img src="{root}assets/paw.svg" alt="" width="50" height="50">Мокрый Нос</a><a href="tel:+375339133911">+375 33 913-39-11</a></header>
+<link rel="stylesheet" href="{root}site.css?v=8"><script type="application/ld+json">{micro}</script>
+<script defer src="{root}price-core.js?v=5"></script><script defer src="{root}vision.js?v=8"></script><script defer src="{root}catalog.js?v=6"></script></head>
+<body class="catalog"><header><a class="brand social-logo" href="https://www.instagram.com/mokryj.nos/" target="_blank" rel="noopener noreferrer" aria-label="Мокрый Нос в Instagram, открыть в новой вкладке" title="Мокрый Нос в Instagram"><span class="paw-frame"><img src="{root}assets/paw.svg?v=2" width="50" height="50" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.7" cy="6.4" r="1"/></svg></span>Мокрый Нос</a><a class="text-link" href="{root}index.html">На главную</a><a href="tel:+375339133911">+375 33 913-39-11</a></header>
 <main><h1>{title}</h1><p>Гродно, пр-т Космонавтов, 100/111, каб. 113</p>
 <p>Цены в белорусских рублях. <span id="saved">Копия от {date}.</span> Итоговая стоимость зависит от процедур и расходных материалов.</p>
 <div class="catalog-links">{headings}</div><div class="filters" hidden><label class="search"><input type="search" aria-label="Поиск по прайсу" placeholder="Найти услугу"></label>

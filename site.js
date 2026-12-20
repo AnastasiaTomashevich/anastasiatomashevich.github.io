@@ -306,14 +306,15 @@ art.innerHTML=seasonArt[season];
 art.classList.add(season);
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function snow(){
-  if(reduceMotion.matches || season!=='winter' || picture.querySelector('.snow'))return;
+  if(document.documentElement.hasAttribute('data-vision') || reduceMotion.matches || season!=='winter' || picture.querySelector('.snow'))return;
   const layer=node('span','snow');
   layer.setAttribute('aria-hidden','true');
   [7,21,34,67,81,92,27,73,4,96,59,40].forEach((left,i)=>{
     const dot=node('i');
+    dot.innerHTML='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">'+seasonArt.winter+'</svg>';
     dot.style.left=left+'%';
     dot.style.animationDelay=(i*.15)+'s';
-    dot.style.width=dot.style.height=(i%3*2+5)+'px';
+    dot.style.width=dot.style.height=(i%3*4+16)+'px';
     layer.append(dot);
   });
   picture.append(layer);
