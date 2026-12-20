@@ -223,7 +223,6 @@ def main():
     replace('<!--team-->.*?<!--/team-->','<!--team-->\n      '+'\n      '.join(map(doctor_html,team))+'\n    <!--/team-->')
     replace('<script type="application/json" id="price-data".*?</script>',f'<script type="application/json" id="price-data" data-date="{date}">'+serial(data)+'</script>')
     replace('<script type="application/ld\\+json" id="clinic-schema">.*?</script>','<script type="application/ld+json" id="clinic-schema">'+serial(structured(team))+'</script>')
-    replace('>Копия на сайте.*?</a>','>Копия на сайте от '+info['offer_date']+'</a>')
     catalog(table,date)
     for p,d in [(state,info),(Path('prices.json'),data),(Path('team.json'),team)]:
         p.write_text(json.dumps(d,ensure_ascii=False,indent=1)+'\n')

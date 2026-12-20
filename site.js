@@ -379,3 +379,41 @@ for(const choice of ['yes','no'])$('#'+choice+'-stats').addEventListener('click'
     location.reload();
   }
 });
+
+// Both mascots share one hint so the page stays quiet on touch and desktop.
+(()=>{
+  const helpers=$('.helpers'), tip=$('#pet-tip');
+  const messages={
+    kitten:[
+      'Мяу! Я поеду в переноске. Положите внутрь мою любимую подстилку.',
+      'В клинике оставьте меня в переноске, пока врач не попросит выйти.',
+      'Если я уже сдавал анализы, возьмите с собой результаты.'
+    ],
+    puppy:[
+      'Гав! Если я иду на поводке, не забудьте мой намордник.',
+      'Идём на прививку? Возьмите мой ветеринарный паспорт, если он у вас есть.',
+      'Идём на УЗИ? При записи спросите у врача, как меня подготовить.'
+    ]
+  };
+  for(const friend of $$('.friend')){
+    const name=friend.dataset.friend;
+    let next=0, timer, hoveredAt=-Infinity;
+    function speak(){
+      helpers.dataset.speaker=name;
+      tip.textContent=messages[name][next];
+      next=(next+1)%messages[name].length;
+      clearTimeout(timer);
+      friend.classList.remove('talk');
+      void friend.offsetWidth;
+      friend.classList.add('talk');
+      timer=setTimeout(()=>friend.classList.remove('talk'),740);
+    }
+    friend.addEventListener('pointerenter',event=>{
+      if(event.pointerType==='mouse'){hoveredAt=performance.now();speak()}
+    });
+    friend.addEventListener('click',event=>{
+      if(!event.detail||performance.now()-hoveredAt>600)speak();
+      hoveredAt=-Infinity;
+    });
+  }
+})();
