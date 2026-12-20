@@ -247,7 +247,7 @@ def catalog(table,date,team,info):
 <title>{title}{' — цены' if key else ''} | Мокрый Нос</title>
 <meta name="description" content="{description}">
 <meta property="og:title" content="{title} | Мокрый Нос"><meta property="og:url" content="{HOST+here}">
-<meta property="og:type" content="website"><meta property="og:description" content="{description}"><meta property="og:image" content="{HOST}assets/spaniel.webp">
+<meta property="og:type" content="website"><meta property="og:description" content="{description}"><meta property="og:image" content="{HOST}assets/preview-paw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="800"><meta property="og:image:height" content="800"><meta property="og:image:alt" content="Фирменная лапа клиники Мокрый Нос">
 <link rel="canonical" href="{HOST+here}"><link rel="icon" href="{root}assets/paw.svg">
 <link rel="stylesheet" href="{root}site.css?v=12"><script type="application/ld+json">{micro}</script>
 <script defer src="{root}price-core.js?v=11"></script><script defer src="{root}vision.js?v=12"></script><script defer src="{root}catalog.js?v=11"></script></head>
