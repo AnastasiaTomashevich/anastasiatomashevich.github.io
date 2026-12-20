@@ -249,8 +249,8 @@ def catalog(table,date,team,info):
 <meta property="og:title" content="{title} | Мокрый Нос"><meta property="og:url" content="{HOST+here}">
 <meta property="og:type" content="website"><meta property="og:description" content="{description}"><meta property="og:image" content="{HOST}assets/spaniel.webp">
 <link rel="canonical" href="{HOST+here}"><link rel="icon" href="{root}assets/paw.svg">
-<link rel="stylesheet" href="{root}site.css?v=11"><script type="application/ld+json">{micro}</script>
-<script defer src="{root}price-core.js?v=11"></script><script defer src="{root}vision.js?v=8"></script><script defer src="{root}catalog.js?v=11"></script></head>
+<link rel="stylesheet" href="{root}site.css?v=12"><script type="application/ld+json">{micro}</script>
+<script defer src="{root}price-core.js?v=11"></script><script defer src="{root}vision.js?v=12"></script><script defer src="{root}catalog.js?v=11"></script></head>
 <body class="catalog"><header><a class="brand social-logo" href="https://www.instagram.com/mokryj.nos/" target="_blank" rel="noopener noreferrer" aria-label="Мокрый Нос в Instagram, открыть в новой вкладке" title="Мокрый Нос в Instagram"><span class="paw-frame"><img src="{root}assets/paw.svg?v=2" width="50" height="50" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.7" cy="6.4" r="1"/></svg></span>Мокрый Нос</a><a class="text-link" href="{root}">На главную</a><a href="tel:+375339133911">+375 33 913-39-11</a></header>
 <main><div class="crumbs" aria-label="Путь по сайту">{trail}</div>
 <h1>{title}</h1>

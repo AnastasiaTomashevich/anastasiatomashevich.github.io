@@ -68,3 +68,24 @@
   new MutationObserver(showTeam).observe(team,{childList:true});
   showTeam();
 })();
+
+// Use a consistent touch target instead of browser-specific search icons.
+for (const input of document.querySelectorAll('label.search input[type="search"]')) {
+  const label=input.parentElement;
+  const box=document.createElement('div');
+  box.className='search clearable';
+  const clear=document.createElement('button');
+  clear.type='button';
+  clear.className='clear-query';
+  clear.setAttribute('aria-label','Очистить поиск');
+  clear.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>';
+  box.append(...label.childNodes,clear);
+  label.replaceWith(box);
+  box.addEventListener('click',e=>{if(!clear.contains(e.target))input.focus()});
+  clear.addEventListener('pointerdown',e=>e.preventDefault());
+  clear.addEventListener('click',()=>{
+    input.value='';
+    input.focus({preventScroll:true});
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+}

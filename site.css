@@ -593,3 +593,11 @@ html[data-vision=gold]{--fg:#ffe45c}
 #print-price{margin-top:1rem}
 [data-vision] :is(.columns,.price-banner){background:var(--paper)!important;border:2px solid;font-size:1rem}
 @media print{#print-price,.catalog .visit,.catalog #visit,.catalog .service-intro,.catalog .specialists{display:none}.catalog .price-banner{color:black;background:white}.columns{break-after:avoid}}
+.clearable input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.clearable input:placeholder-shown+.clear-query{display:none}
+.search .clear-query{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;position:relative;margin-right:-14px;padding:0;border-radius:50%;color:var(--ink)}
+.clear-query:before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--mist)}
+.clear-query svg{position:relative;stroke:currentColor}
+.clear-query:active:before{background:var(--sun)}
+[data-vision] .search .clear-query{padding:0;min-height:44px}
+[data-vision] .clear-query:before{display:none}
