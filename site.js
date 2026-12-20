@@ -34,12 +34,14 @@ for(const dialog of $$('dialog')){
   });
 }
 
-$$('[data-appointment]').forEach(button=>button.addEventListener('click',()=>{
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-appointment]');
+  if(!button)return;
   const doctor=button.closest('.doctor')?.dataset.name;
   $('#who').textContent=doctor||'';
   $('#copy-result').textContent='';
   $('#appointment').showModal();
-}));
+});
 $('.copy').addEventListener('click',async()=>{
   try{
     await navigator.clipboard.writeText('+375339133911');
@@ -48,12 +50,15 @@ $('.copy').addEventListener('click',async()=>{
     $('#copy-result').textContent='Номер для копирования +375339133911';
   }
 });
-$$('.photo').forEach(button=>button.addEventListener('click',()=>{
+document.addEventListener('click',event=>{
+  const button=event.target.closest('.photo');
+  if(!button)return;
   const portrait=button.querySelector('img'), zoom=$('#photo-dialog img');
+  zoom.referrerPolicy='no-referrer';
   zoom.src=portrait.src;
   zoom.alt=portrait.alt;
   $('#photo-dialog').showModal();
-}));
+});
 
 // The clinic publishes one Google Sheet per category. Keep a dated local copy
 // for use while the published data is loading or unavailable.

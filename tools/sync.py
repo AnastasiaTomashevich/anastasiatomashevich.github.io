@@ -169,7 +169,7 @@ def catalog(table,date):
         for i in selected:
             slug,label,_=CATEGORIES[i]
             link=f'<a href="{slug}/index.html">{label}</a>' if not key else label
-            content+=f'<article id="c{i}"><h2>{link}</h2><a class="source" href="{TABLE+SHEET}edit#gid={i}" target="_blank" rel="noopener noreferrer">Проверить в Google Таблицах</a>'
+            content+=f'<article id="c{i}" data-gid="{i}"><h2>{link}</h2><a class="source" href="{TABLE+SHEET}edit#gid={i}" target="_blank" rel="noopener noreferrer">Проверить в Google Таблицах</a>'
             content+=''.join(group_html(g) for g in table[i]['groups'])+'</article>'
         micro=serial({'@context':'https://schema.org','@type':'Service' if key else 'OfferCatalog','url':HOST+here,'name':title,
             **({'provider':{'@id':HOST+'#clinic'},'areaServed':'Гродно'} if key else {})})
@@ -177,14 +177,14 @@ def catalog(table,date):
         p.mkdir(exist_ok=True,parents=True)
         (p/'index.html').write_text(f'''<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} — цены | Мокрый Нос</title>
+<title>{title}{' — цены' if key else ''} | Мокрый Нос</title>
 <meta name="description" content="{title}. Прайс клиники «Мокрый Нос», проспект Космонавтов, 100/111, кабинет 113. Запись по телефону +375 33 913-39-11.">
 <link rel="canonical" href="{HOST+here}"><link rel="icon" href="{root}assets/paw.svg">
 <link rel="stylesheet" href="{root}site.css?v=5"><script type="application/ld+json">{micro}</script>
-<script defer src="{root}catalog.js?v=5"></script></head>
+<script defer src="{root}price-core.js?v=5"></script><script defer src="{root}catalog.js?v=6"></script></head>
 <body class="catalog"><header><a class="brand" href="{root}index.html"><img src="{root}assets/paw.svg" alt="" width="50" height="50">Мокрый Нос</a><a href="tel:+375339133911">+375 33 913-39-11</a></header>
 <main><h1>{title}</h1><p>Гродно, пр-т Космонавтов, 100/111, каб. 113</p>
-<p>Цены в белорусских рублях от {date}. Итоговая стоимость зависит от процедур и расходных материалов.</p>
+<p>Цены в белорусских рублях. <span id="saved">Копия от {date}.</span> Итоговая стоимость зависит от процедур и расходных материалов.</p>
 <div class="catalog-links">{headings}</div><div class="filters" hidden><label class="search"><input type="search" aria-label="Поиск по прайсу" placeholder="Найти услугу"></label>
 <button class="text-link" type="button">Распечатать</button></div>
 <p role="status" hidden>Ничего не найдено. Попробуйте другое название.</p>{content}
