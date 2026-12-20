@@ -1,7 +1,9 @@
 'use strict';
 const fields=document.querySelector('.filters');
 fields.hidden=false;
-fields.querySelector('button').onclick=()=>window.print();
+const printPrice=document.querySelector('#print-price');
+printPrice.hidden=false;
+printPrice.onclick=()=>window.print();
 const normalizeText=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]+/g,' ').trim();
 fields.querySelector('input').addEventListener('input',event=>{
   const words=keywords(event.target.value);
@@ -37,15 +39,18 @@ async function reprice(article){
       const section=el('section','','price-group');
       section.append(el('h3',g.title));
       for(const note of g.notes)section.append(el('p',note,'detail-note'));
+      const columns=el('div','','columns');
+      columns.append(el('span','Процедура'),el('span','Цена, BYN'));
+      section.append(columns);
       for(const item of g.items){
         const line=el('div','','price-line');
-        line.append(el('span',item.name,'price-name'),el('strong',item.cost));
+        line.append(el('span',item.name,'price-name'),priceAmount(item.cost));
         section.append(line);
       }
       list.append(section);
     }
     article.querySelectorAll('.price-group').forEach(group=>group.remove());
-    article.append(list);
+    article.querySelector('.source').before(list);
     fields.querySelector('input').dispatchEvent(new Event('input'));
   }finally{clearTimeout(timeout)}
 }

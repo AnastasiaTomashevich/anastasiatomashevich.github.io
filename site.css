@@ -580,3 +580,16 @@ html[data-vision=gold]{--fg:#ffe45c}
 .catalog-links:empty{display:none}
 [data-vision] :is(.directions,.crumbs,.visit div){font-size:1rem;overflow-wrap:anywhere}
 @media print{.visit,.directions,.crumbs{display:none}}
+.price-line .byn{display:inline-block;width:.72em;height:.83em;vertical-align:-.045em;fill:currentColor}
+.catalog .price-banner{padding:.72em 1em;text-align:center;border-radius:1em;font-size:clamp(1.3rem,3vw,1.8rem);color:var(--milk);background:var(--ink);margin:1rem 0}
+.catalog .filters,.catalog .catalog-links{margin-block:12px}
+.catalog .filters .search{width:100%;max-width:none}
+.catalog .catalog-links a{border:none;text-decoration:underline;text-underline-offset:.25em;padding:10px 0;margin-right:10px}
+.catalog .columns{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:.92rem;font-weight:750;background:#d8efdf;border-radius:8px;padding:.5rem .65rem}
+.catalog article{margin:1.55rem 0}
+.catalog article h2{margin-bottom:1rem}
+.catalog article .source{font-size:.875rem;margin:10px 0}
+.catalog #visit{margin:2rem 0 1rem;font-size:1.75rem}
+#print-price{margin-top:1rem}
+[data-vision] :is(.columns,.price-banner){background:var(--paper)!important;border:2px solid;font-size:1rem}
+@media print{#print-price,.catalog .visit,.catalog #visit,.catalog .service-intro,.catalog .specialists{display:none}.catalog .price-banner{color:black;background:white}.columns{break-after:avoid}}

@@ -98,3 +98,14 @@ function topicGroups(groups,topic){
   return groups.map(g=>({...g,items:g.items.filter(row=>include(normalize(g.title),normalize(row.name)))})).filter(g=>g.items.length);
 }
 if(typeof module!=='undefined')module.exports.topicGroups=topicGroups;
+
+function priceAmount(cost){
+  const result=document.createElement('strong');
+  const parts=cost.split('р.');
+  result.textContent=parts[0];
+  if(parts.length>1){
+    result.insertAdjacentHTML('beforeend','<svg class="byn" viewBox="0 0 102 117" role="img" aria-label="белорусских рублей" fill="currentColor"><path fill-rule="evenodd" d="M13 0H90V14H29V50H59Q102 50 102 83Q102 117 62 117H13V90H0V76H13ZM29 63V76H58V90H29V104H61Q85 104 85 83Q85 63 59 63Z"/></svg>');
+    result.append(parts[1]);
+  }
+  return result;
+}

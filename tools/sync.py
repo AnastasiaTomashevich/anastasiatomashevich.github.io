@@ -152,10 +152,11 @@ def structured(team):
         'hasOfferCatalog':{'@type':'OfferCatalog','name':'Услуги и цены','url':HOST+'uslugi/',
             'itemListElement':[{'@type':'OfferCatalog','name':v[1],'url':HOST+'uslugi/'+v[0]+'/'} for v in CATEGORIES.values()]+[{"@type":"OfferCatalog","name":v[0],"url":HOST+"uslugi/"+k+"/"} for k,v in TOPICS.items()]}}
 
+BYN='<svg class="byn" viewBox="0 0 102 117" role="img" aria-label="белорусских рублей" fill="currentColor"><path fill-rule="evenodd" d="M13 0H90V14H29V50H59Q102 50 102 83Q102 117 62 117H13V90H0V76H13ZM29 63V76H58V90H29V104H61Q85 104 85 83Q85 63 59 63Z"/></svg>'
 def group_html(g):
     notes=''.join('<p class="detail-note">'+esc(note)+'</p>' for note in g['notes'])
-    lines=''.join('<div class="price-line"><span class="price-name">'+esc(item['name'])+'</span><strong>'+esc(item['cost'])+'</strong></div>' for item in g['items'])
-    return '<section class="price-group"><h3>'+esc(g['title'])+'</h3>'+notes+lines+'</section>'
+    lines=''.join('<div class="price-line"><span class="price-name">'+esc(item['name'])+'</span><strong>'+esc(item['cost']).replace('р.',BYN)+'</strong></div>' for item in g['items'])
+    return '<section class="price-group"><h3>'+esc(g['title'])+'</h3>' + notes + '<div class="columns"><span>Процедура</span><span>Цена, BYN</span></div>'+lines+'</section>'
 
 # Each specialty combines the relevant rows of the existing price sheets.
 TOPICS={
@@ -216,8 +217,9 @@ def catalog(table,date,team,info):
             category,label,_=CATEGORIES[i]
             if not key or topic:headings+=f'<a href="#c{i}">{label}</a>'
             link=f'<a href="{root}uslugi/{category}/">{label}</a>' if not key else label
-            content+=f'<article id="c{i}" data-gid="{i}" data-topic="{topic}"><h2>{link}</h2><a class="source" href="{TABLE+SHEET}/edit#gid={i}" target="_blank" rel="noopener noreferrer">Проверить в Google Таблицах</a>'
-            content+=''.join(group_html(g) for g in groups)+'</article>'
+            content+=f'<article id="c{i}" data-gid="{i}" data-topic="{topic}"><h2>{link}</h2>'
+            source=f'<a class="source" href="{TABLE+SHEET}/edit#gid={i}" target="_blank" rel="noopener noreferrer">Проверить в Google Таблицах</a>'
+            content+=''.join(group_html(g) for g in groups)+source+'</article>'
             if key:
                 for g in groups:
                     for row in g['items']:
@@ -247,18 +249,22 @@ def catalog(table,date,team,info):
 <meta property="og:title" content="{title} | Мокрый Нос"><meta property="og:url" content="{HOST+here}">
 <meta property="og:type" content="website"><meta property="og:description" content="{description}"><meta property="og:image" content="{HOST}assets/spaniel.webp">
 <link rel="canonical" href="{HOST+here}"><link rel="icon" href="{root}assets/paw.svg">
-<link rel="stylesheet" href="{root}site.css?v=10"><script type="application/ld+json">{micro}</script>
-<script defer src="{root}price-core.js?v=10"></script><script defer src="{root}vision.js?v=8"></script><script defer src="{root}catalog.js?v=10"></script></head>
+<link rel="stylesheet" href="{root}site.css?v=11"><script type="application/ld+json">{micro}</script>
+<script defer src="{root}price-core.js?v=11"></script><script defer src="{root}vision.js?v=8"></script><script defer src="{root}catalog.js?v=11"></script></head>
 <body class="catalog"><header><a class="brand social-logo" href="https://www.instagram.com/mokryj.nos/" target="_blank" rel="noopener noreferrer" aria-label="Мокрый Нос в Instagram, открыть в новой вкладке" title="Мокрый Нос в Instagram"><span class="paw-frame"><img src="{root}assets/paw.svg?v=2" width="50" height="50" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.7" cy="6.4" r="1"/></svg></span>Мокрый Нос</a><a class="text-link" href="{root}">На главную</a><a href="tel:+375339133911">+375 33 913-39-11</a></header>
 <main><div class="crumbs" aria-label="Путь по сайту">{trail}</div>
-<h1>{title}</h1><p class="service-intro">{intro}</p>{staff}
+<h1>{title}</h1>
+<a class="text-link" href="#visit">О приёме и записи ↓</a>
+<h2 class="price-banner" id="price-start">Услуги и цены</h2>
+<div class="filters" hidden><label class="search"><input type="search" aria-label="Поиск по прайсу" placeholder="Найти услугу"></label></div>
+<div class="catalog-links">{headings}</div>
+<p role="status" hidden>Ничего не найдено. Попробуйте другое название.</p>{content}
+<p>Цены в белорусских рублях. <span id="saved">Копия от {date}.</span> Итоговая стоимость зависит от процедур и расходных материалов.</p>
+<button id="print-price" hidden class="text-link" type="button">Распечатать прайс</button>
+<h2 id="visit">О приёме и записи</h2><p class="service-intro">{intro}</p>{staff}
 <div class="visit"><a href="tel:+375339133911" class="pill main-button">Позвонить в клинику</a>
 <div><a class="text-link" href="{root}#contacts">Гродно, пр-т Космонавтов, 100/111, каб. 113</a><br>Пн–Сб 12:00–21:00 · Вс 12:00–17:00</div></div>
-<p>Цены в белорусских рублях. <span id="saved">Копия от {date}.</span> Итоговая стоимость зависит от процедур и расходных материалов.</p>
-<div class="catalog-links">{headings}</div><div class="filters" hidden><label class="search"><input type="search" aria-label="Поиск по прайсу" placeholder="Найти услугу"></label>
-<button class="text-link" type="button">Распечатать</button></div>
-<p role="status" hidden>Ничего не найдено. Попробуйте другое название.</p>{content}
-<div class="visit"><a class="pill main-button" href="tel:+375339133911">+375 33 913-39-11</a><a class="text-link" href="{root}#contacts">Контакты и карта</a></div>
+<a class="text-link" href="#price-start">К ценам ↑</a>
 <div class="directions">{related}</div></main></body></html>''')
     changes=info.setdefault('pages',{})
     for path in paths:

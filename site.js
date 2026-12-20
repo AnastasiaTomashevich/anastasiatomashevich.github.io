@@ -111,7 +111,7 @@ function node(tag,cls='',text=''){
 }
 function itemLine(item){
   const line=node('div','price-line');
-  line.append(node('span','price-name',item.name),node('strong','',item.cost));
+  line.append(node('span','price-name',item.name),priceAmount(item.cost));
   return line;
 }
 function matching(section,query){
